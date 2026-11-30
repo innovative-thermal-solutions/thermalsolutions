@@ -119,14 +119,14 @@ export function Navigation() {
       <nav
         className={`pointer-events-auto transition-all duration-300 ease-in-out text-[#e9f0ef] ${
           scrolled
-            ? "w-full py-2.5 sm:py-3 bg-[#0f1719]/95 backdrop-blur-xl border-b border-[#ffffff19] shadow-md xl:w-fit xl:mx-auto xl:px-6 xl:py-2.5 xl:rounded-lg xl:border xl:border-[#ffffff22] xl:shadow-xl"
+            ? "w-full py-2.5 sm:py-3 bg-[#0f1719]/95 backdrop-blur-xl border-b border-[#ffffff19] shadow-md xl:w-fit xl:max-w-full xl:mx-auto xl:pl-5 xl:pr-2.5 xl:py-1.5 xl:h-auto xl:min-h-0 xl:rounded-lg xl:border xl:border-[#ffffff22] xl:shadow-xl"
             : "w-full bg-[#0f1719] py-3.5 sm:py-4 border-b border-[#ffffff16]"
         }`}
       >
         <div
           className={`mx-auto flex items-center transition-all duration-300 ease-in-out ${
             scrolled
-              ? "max-w-[1450px] px-6 lg:px-10 justify-between gap-4 xl:max-w-none xl:px-0 xl:justify-center xl:gap-0"
+              ? "max-w-[1450px] px-6 lg:px-10 justify-between gap-4 xl:max-w-none xl:px-0 xl:py-0 xl:h-auto xl:min-h-0 xl:justify-center xl:gap-0"
               : "max-w-[1450px] px-6 lg:px-10 justify-between gap-4"
           }`}
         >
@@ -135,7 +135,7 @@ export function Navigation() {
             href="/"
             className={`flex items-center group shrink-0 overflow-hidden transition-all duration-300 ease-in-out ${
               scrolled
-                ? "gap-3.5 py-0.5 xl:w-0 xl:max-w-0 xl:opacity-0 xl:pointer-events-none xl:py-0 xl:gap-0"
+                ? "gap-3.5 py-0.5 xl:w-0 xl:h-0 xl:max-w-0 xl:max-h-0 xl:opacity-0 xl:pointer-events-none xl:py-0 xl:gap-0"
                 : "gap-3.5 py-0.5 xl:max-w-[420px] xl:opacity-100"
             }`}
           >
@@ -145,7 +145,9 @@ export function Navigation() {
               width={400}
               height={120}
               priority
-              className="h-20 sm:h-24 lg:h-28 w-auto object-contain transition-transform group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+              className={`object-contain transition-all duration-300 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] ${
+                scrolled ? "h-20 sm:h-24 lg:h-28 xl:h-0 xl:w-0" : "h-20 sm:h-24 lg:h-28 w-auto"
+              }`}
             />
           </Link>
 
@@ -378,12 +380,14 @@ export function Navigation() {
           {/* Desktop Right CTA matching .btn of reference */}
           <div
             className={`hidden lg:flex items-center gap-4 shrink-0 transition-all duration-300 ease-in-out ${
-              scrolled ? "xl:ml-6" : ""
+              scrolled ? "xl:ml-5" : ""
             }`}
           >
             <a
               href="mailto:Engineering@itscooling.com?subject=Engineering%20Inquiry%20-%20ITS%20Cooling"
-              className="inline-flex items-center justify-between gap-3 px-6 py-3 bg-[#00747a] hover:bg-[#005d62] text-white text-[15px] font-semibold tracking-normal rounded-[3px] transition-all transform hover:-translate-y-0.5 shadow-sm"
+              className={`inline-flex items-center justify-between gap-2.5 bg-[#00747a] hover:bg-[#005d62] text-white text-[15px] font-semibold tracking-normal rounded-[3px] transition-all transform hover:-translate-y-0.5 shadow-sm ${
+                scrolled ? "px-6 py-3 xl:px-4 xl:py-2" : "px-6 py-3"
+              }`}
             >
               <span>Email Engineer</span>
               <ArrowUpRight className="w-4 h-4" />
