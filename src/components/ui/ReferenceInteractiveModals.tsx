@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { ZoomIn, ZoomOut, RotateCcw, X } from "lucide-react";
 
 export interface SolutionProduct {
   id: string;
@@ -190,6 +191,25 @@ export function ReferenceInteractiveModals() {
     product?: SolutionProduct;
     compareProducts?: SolutionProduct[];
   }>({ open: false, type: "product" });
+
+  const [enlargedImage, setEnlargedImage] = useState<{
+    src: string;
+    alt: string;
+    tag?: string;
+  } | null>(null);
+  const [zoomLevel, setZoomLevel] = useState(1);
+
+  useEffect(() => {
+    if (!enlargedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setEnlargedImage(null);
+        setZoomLevel(1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [enlargedImage]);
 
   useEffect(() => {
     const handleTrigger = (e: any) => {
@@ -578,14 +598,41 @@ export function ReferenceInteractiveModals() {
                   {detailModal.product.tag}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                  <div className="relative h-56 rounded-lg bg-[#f8faf9] p-4 flex items-center justify-center border border-[#d8dedf]">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      setZoomLevel(1);
+                      setEnlargedImage({
+                        src: detailModal.product!.image,
+                        alt: detailModal.product!.name,
+                        tag: detailModal.product!.tag,
+                      });
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setZoomLevel(1);
+                        setEnlargedImage({
+                          src: detailModal.product!.image,
+                          alt: detailModal.product!.name,
+                          tag: detailModal.product!.tag,
+                        });
+                      }
+                    }}
+                    className="group relative h-56 rounded-lg bg-[#f8faf9] p-4 flex items-center justify-center border border-[#d8dedf] hover:border-[#00747a] transition-colors cursor-zoom-in overflow-hidden"
+                  >
                     <Image
                       src={detailModal.product.image}
                       alt={detailModal.product.name}
                       width={320}
                       height={200}
-                      className="object-contain max-h-full"
+                      className="object-contain max-h-full transition-transform duration-300 group-hover:scale-105"
                     />
+                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/95 border border-slate-200 shadow-sm text-xs font-medium text-slate-700 group-hover:text-[#00747a] group-hover:border-[#00747a]/40 transition-colors">
+                      <ZoomIn className="w-3.5 h-3.5 text-[#00747a]" />
+                      <span>Click to enlarge</span>
+                    </span>
                   </div>
                   <div>
                     <h2 className="text-2xl font-serif font-bold text-[#141f22] mb-2">{detailModal.product.name}</h2>
@@ -919,6 +966,97 @@ export function ReferenceInteractiveModals() {
                 </p>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* 4. ENLARGED / ZOOMABLE IMAGE LIGHTBOX */}
+      {enlargedImage && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-slate-950/90 backdrop-blur-md"
+          onClick={() => {
+            setEnlargedImage(null);
+            setZoomLevel(1);
+          }}
+        >
+          <div
+            className="relative w-full max-w-5xl bg-white border border-[#d8dedf] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Bar */}
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200 bg-[#f8faf9]">
+              <div className="min-w-0">
+                {enlargedImage.tag && (
+                  <p className="text-[10px] font-mono tracking-widest text-[#00747a] font-bold uppercase truncate">
+                    {enlargedImage.tag}
+                  </p>
+                )}
+                <h3 className="text-base sm:text-lg font-serif font-bold text-[#141f22] truncate">
+                  {enlargedImage.alt}
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.max(1, +(z - 0.5).toFixed(2)))}
+                  disabled={zoomLevel <= 1}
+                  aria-label="Zoom out"
+                  className="p-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:text-[#00747a] hover:border-[#00747a]/40 disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors"
+                >
+                  <ZoomOut className="w-4 h-4" />
+                </button>
+                <span className="font-mono text-xs font-bold text-slate-700 w-12 text-center">
+                  {Math.round(zoomLevel * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.min(3, +(z + 0.5).toFixed(2)))}
+                  disabled={zoomLevel >= 3}
+                  aria-label="Zoom in"
+                  className="p-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:text-[#00747a] hover:border-[#00747a]/40 disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel(1)}
+                  disabled={zoomLevel === 1}
+                  aria-label="Reset zoom"
+                  className="p-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:text-[#00747a] hover:border-[#00747a]/40 disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEnlargedImage(null);
+                    setZoomLevel(1);
+                  }}
+                  aria-label="Close enlarged view"
+                  className="ml-1 p-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100 cursor-pointer transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Zoomable Image Stage */}
+            <div
+              className={`flex-1 overflow-auto bg-[#f8faf9] p-6 sm:p-10 flex items-center justify-center min-h-[55vh] ${
+                zoomLevel > 1 ? "cursor-zoom-out" : "cursor-zoom-in"
+              }`}
+              onClick={() => setZoomLevel((z) => (z > 1 ? 1 : 1.75))}
+            >
+              <Image
+                src={enlargedImage.src}
+                alt={enlargedImage.alt}
+                width={1400}
+                height={950}
+                style={{ transform: `scale(${zoomLevel})` }}
+                className="object-contain max-h-[70vh] w-auto transition-transform duration-200 origin-center select-none"
+              />
+            </div>
           </div>
         </div>
       )}

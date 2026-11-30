@@ -153,13 +153,13 @@ function LightEventCard({ event }: { event: typeof TRADE_SHOW_EVENTS[number] }) 
     <div className="group rounded-2xl bg-white border border-slate-200 hover:border-[#00747a] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <div>
         {/* Logo Container in Clean Light Frame */}
-        <div className="h-36 w-full rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-6 mb-6 group-hover:bg-[#e6f4f5]/40 transition-colors relative overflow-hidden">
+        <div className="h-44 w-full rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-4 mb-6 group-hover:bg-[#e6f4f5]/40 transition-colors relative overflow-hidden">
           <Image
             src={event.logo}
             alt={`${event.name} Logo`}
-            width={240}
-            height={90}
-            className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+            width={360}
+            height={150}
+            className="max-h-32 max-w-[88%] w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300"
           />
           <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider bg-white text-[#00747a] border border-slate-200 font-bold shadow-xs">
             {event.year}

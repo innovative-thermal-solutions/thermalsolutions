@@ -19,6 +19,7 @@ import {
   Check,
 } from "lucide-react";
 import { SubpageCta } from "@/components/common/SubpageCta";
+import { FSW_WELDING_VIDEOS } from "@/data/fswVideosData";
 
 const WHY_FSW_POINTS = [
   {
@@ -471,6 +472,59 @@ export function FrictionStirWeldingLanding() {
               <span>← Drag left for Finished CNC Surface</span>
               <span>Drag right for As-Welded Seam →</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Welding Videos Gallery Section */}
+      <section id="welding-videos" className="w-full bg-white border-t border-[#d8dedf] py-20 lg:py-24 px-6 lg:px-14">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="max-w-3xl mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00747a] font-bold mb-3">
+              WELDING VIDEOS · GUELPH PRODUCTION FLOOR
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-serif font-medium tracking-tight text-[#141f22] leading-[1.06] mb-4">
+              Friction stir welding.<br />
+              <span className="text-[#00747a]">In action.</span>
+            </h2>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Watch our in-house Friction Stir Welding cells joining aluminum and copper cold plates on the production floor.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {FSW_WELDING_VIDEOS.map((video) => (
+              <article
+                key={video.id}
+                className="rounded-2xl overflow-hidden border border-[#d8dedf] bg-[#f8faf9] shadow-xs hover:shadow-md transition-shadow flex flex-col"
+              >
+                <div className="relative aspect-video w-full bg-[#091113]">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={video.poster}
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={video.src} type="video/mp4" />
+                    Your browser does not support video playback.
+                  </video>
+                </div>
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white border-t border-[#d8dedf]">
+                  <div>
+                    <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-[#00747a] mb-2">
+                      {video.tag}
+                    </span>
+                    <h3 className="text-xl font-serif font-medium text-[#141f22] mb-2">
+                      {video.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {video.description}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
