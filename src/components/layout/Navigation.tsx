@@ -48,6 +48,12 @@ export function Navigation() {
       icon: Factory,
     },
     {
+      name: "Skiving Technology",
+      href: "/technologies/skiving",
+      desc: "High-density copper & aluminum fins cut from a solid base",
+      icon: Layers,
+    },
+    {
       name: "Thermal Engineering & CFD",
       href: "/technologies/thermal-engineering",
       desc: "Finite-element flow simulation & topology design",
@@ -90,10 +96,10 @@ export function Navigation() {
       icon: Users,
     },
     {
-      name: "Events & Trade Shows",
-      href: "/events",
-      desc: "Upcoming industry expos, conferences & technical showcases",
-      icon: Calendar,
+      name: "Quality",
+      href: "/quality",
+      desc: "Quality assurance, certifications & inspection standards",
+      icon: ShieldCheck,
     },
     {
       name: "Careers & Openings",
@@ -104,8 +110,9 @@ export function Navigation() {
   ];
 
   const mainLinks = [
-    { name: "Quality", href: "/quality" },
+    { name: "Events & Trade Shows", href: "/events" },
     { name: "Case Studies", href: "/case-studies" },
+    { name: "News", href: "/news" },
     { name: "Contact Us", href: "/contact" },
   ];
 
@@ -299,14 +306,14 @@ export function Navigation() {
               </AnimatePresence>
             </div>
 
-            {/* Remaining Main Links: Quality, Case Studies */}
+            {/* Remaining Main Links: Events & Trade Shows, Case Studies, Contact Us */}
             {mainLinks.map((link) => {
               const isActive = pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-[15px] font-semibold transition-colors relative py-1 ${
+                  className={`text-[15px] font-semibold whitespace-nowrap transition-colors relative py-1 ${
                     isActive ? "text-white" : "text-white/90 hover:text-white"
                   }`}
                 >

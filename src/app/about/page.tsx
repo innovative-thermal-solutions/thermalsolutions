@@ -9,6 +9,7 @@ import {
   Target,
 } from "lucide-react";
 import type { Metadata } from "next";
+import { CompanyMilestones } from "@/components/about/CompanyMilestones";
 
 export const metadata: Metadata = {
   title: "About Us | Innovative Thermal Solutions (ITS Cooling)",
@@ -17,54 +18,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-
-const milestones = [
-  {
-    year: "2020",
-    step: "01",
-    title: "ITS Cooling Founded",
-    description: "Started with a vision to engineer high-performance thermal solutions.",
-  },
-  {
-    year: "2021",
-    step: "02",
-    title: "First Facility & Machine",
-    description: "1200 sq ft space with our first CNC machine (Haas VF-5) and FSW.",
-  },
-  {
-    year: "2022",
-    step: "03",
-    title: "Expansion Begins",
-    description: "Added second machine (Haas VF-6) and moved to a 2,300 sq ft facility.",
-  },
-  {
-    year: "2023",
-    step: "04",
-    title: "Tradeshow Expansion Begins",
-    description:
-      "Our 1st tradeshow we exhibited at was the Thermal Management Expo in Michigan. That was the start of expanding our sales at trade shows.",
-  },
-  {
-    year: "2024",
-    step: "05",
-    title: "Scaling Operations",
-    description:
-      "Expanded production capacity and strengthened engineering capabilities. Moved to a 6,000 sq ft facility.",
-  },
-  {
-    year: "2025",
-    step: "06",
-    title: "Advanced Capabilities",
-    description:
-      "Introduced Mazak and UMC-1000, 5-axis machines to expand manufacturing.",
-  },
-  {
-    year: "2026",
-    step: "07",
-    title: "Where We Are Today",
-    description: "Operating from a 6,000 sq ft facility with a growing team of 27.",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -243,117 +196,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Company Milestones (2020 – 2026) */}
-      <section className="relative w-full py-20 lg:py-28 px-6 lg:px-12 bg-gradient-to-br from-[#004d52] via-[#01747A] to-[#005a5f] text-white border-b border-[#015e63] overflow-hidden">
-        {/* Subtle grid background */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-15"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-
-        <div className="relative z-10 max-w-[1400px] mx-auto">
-          <div className="text-center mb-14 lg:mb-20">
-            <span className="inline-block text-xs uppercase font-mono tracking-widest font-bold bg-white/15 border border-white/25 text-teal-100 px-4 py-1.5 rounded-full mb-3 shadow-xs">
-              2020 – 2026
-            </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-medium tracking-tight text-white">
-              Company Milestones
-            </h2>
-            <p className="text-teal-50 text-sm sm:text-base max-w-xl mx-auto mt-3 font-normal">
-              From our first Haas CNC and FSW cell in 2020 to advanced 5-axis manufacturing today.
-            </p>
-          </div>
-
-          {/* Desktop alternating timeline (>= 1024px) */}
-          <div className="hidden lg:block relative pb-4">
-            {/* Horizontal timeline connecting beam */}
-            <div className="absolute left-[3%] right-[3%] top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-white/20 via-teal-200 to-white/20 shadow-[0_0_16px_rgba(255,255,255,0.6)] z-0 rounded-full" />
-
-            <div className="grid grid-cols-7 gap-4 relative z-10">
-              {milestones.map((item, index) => {
-                const isEven = index % 2 === 1; // 0-based: 1, 3, 5 are even in UI
-                return (
-                  <div
-                    key={item.year}
-                    className="flex flex-col items-center group"
-                  >
-                    {/* Top slot: odd items place card here */}
-                    <div className="h-[230px] w-full flex flex-col justify-end pb-4">
-                      {!isEven && (
-                        <div className="relative bg-white text-slate-900 rounded-xl p-5 shadow-xl border-t-4 border-[#01747A] group-hover:-translate-y-1.5 transition-transform duration-300">
-                          {/* Pointer line downwards to center circle */}
-                          <div className="absolute left-1/2 -bottom-4 -translate-x-1/2 w-0.5 h-4 bg-teal-200" />
-                          <span className="inline-block bg-[#01747A] text-white text-[11px] font-mono font-bold px-2 py-0.5 rounded-full mb-2">
-                            {item.step}
-                          </span>
-                          <h3 className="text-sm font-bold text-[#01747A] mb-1.5 leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs text-slate-600 leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Middle Year Badge */}
-                    <div className="w-20 h-20 rounded-full bg-white text-[#01747A] font-extrabold text-base flex items-center justify-center shadow-[0_0_0_6px_rgba(255,255,255,0.25),0_0_24px_rgba(0,0,0,0.3)] group-hover:scale-110 transition-transform duration-300 my-2 z-20 font-mono">
-                      {item.year}
-                    </div>
-
-                    {/* Bottom slot: even items place card here */}
-                    <div className="h-[230px] w-full flex flex-col justify-start pt-4">
-                      {isEven && (
-                        <div className="relative bg-white text-slate-900 rounded-xl p-5 shadow-xl border-t-4 border-[#01747A] group-hover:translate-y-1.5 transition-transform duration-300">
-                          {/* Pointer line upwards to center circle */}
-                          <div className="absolute left-1/2 -top-4 -translate-x-1/2 w-0.5 h-4 bg-teal-200" />
-                          <span className="inline-block bg-[#01747A] text-white text-[11px] font-mono font-bold px-2 py-0.5 rounded-full mb-2">
-                            {item.step}
-                          </span>
-                          <h3 className="text-sm font-bold text-[#01747A] mb-1.5 leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs text-slate-600 leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Mobile / Tablet vertical timeline (< 1024px) */}
-          <div className="lg:hidden relative max-w-xl mx-auto space-y-6">
-            {/* Vertical connector line */}
-            <div className="absolute left-8 top-6 bottom-6 w-1 bg-gradient-to-b from-white/40 to-white/10 rounded-full z-0" />
-
-            {milestones.map((item) => (
-              <div key={item.year} className="relative flex items-start gap-5 z-10">
-                <div className="shrink-0 w-16 h-16 rounded-full bg-white text-[#01747A] font-bold text-sm flex items-center justify-center shadow-[0_0_0_4px_rgba(255,255,255,0.2)] font-mono">
-                  {item.year}
-                </div>
-                <div className="flex-1 bg-white text-slate-900 rounded-xl p-5 shadow-xl border-l-4 border-[#01747A]">
-                  <span className="inline-block bg-[#01747A] text-white text-[11px] font-mono font-bold px-2 py-0.5 rounded-full mb-1.5">
-                    {item.step}
-                  </span>
-                  <h3 className="text-base font-bold text-[#01747A] mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CompanyMilestones />
 
       {/* 3. Have a thermal management project? CTA */}
       <section className="relative w-full py-20 lg:py-28 px-6 lg:px-12 bg-gradient-to-br from-[#004d52] via-[#01747A] to-[#005a5f] text-white text-center border-b border-[#015e63]">

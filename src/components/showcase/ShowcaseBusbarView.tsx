@@ -38,8 +38,8 @@ const ROUTE_DATA: Record<"new" | "existing", RouteInfo> = {
     bring:
       "Revision-controlled CAD, drawings, conductor stack-up or BOM, existing test data, and a clear list of what is fixed versus open to change.",
     work: "Design and manufacturability review, agreed improvements where needed, and planning for fabrication and project-specific verification.",
-    image: "/images/showcase/copper-busbar.webp",
-    alt: "Formed copper bus bar with bolted terminal holes",
+    image: "/images/showcase/busbar-route2.png",
+    alt: "Technical engineering drawing of existing design",
     label: "FROM YOUR DRAWINGS TO THE NEXT ENGINEERING STEP",
     cta: "Discuss your existing design",
   },
