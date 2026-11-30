@@ -34,8 +34,9 @@ export function Navigation() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 25);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -109,18 +110,35 @@ export function Navigation() {
   ];
 
   return (
-    <header className="fixed top-0 w-full z-50 transition-all duration-300">
+    <header
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ease-in-out ${
+        scrolled ? "xl:pt-3 xl:pointer-events-none" : ""
+      }`}
+    >
       {/* Main Reference Themed Navigation Bar */}
       <nav
-        className={`w-full transition-all duration-300 ${
+        className={`pointer-events-auto transition-all duration-300 ease-in-out text-[#e9f0ef] ${
           scrolled
-            ? "bg-[#0f1719]/98 backdrop-blur-xl py-2.5 sm:py-3 border-b border-[#ffffff19] shadow-md text-[#e9f0ef]"
-            : "bg-[#0f1719] py-3.5 sm:py-4 border-b border-[#ffffff16] text-[#e9f0ef]"
+            ? "w-full py-2.5 sm:py-3 bg-[#0f1719]/95 backdrop-blur-xl border-b border-[#ffffff19] shadow-md xl:w-fit xl:mx-auto xl:px-6 xl:py-2.5 xl:rounded-lg xl:border xl:border-[#ffffff22] xl:shadow-xl"
+            : "w-full bg-[#0f1719] py-3.5 sm:py-4 border-b border-[#ffffff16]"
         }`}
       >
-        <div className="max-w-[1450px] mx-auto px-6 lg:px-10 flex justify-between items-center gap-4">
+        <div
+          className={`mx-auto flex items-center transition-all duration-300 ease-in-out ${
+            scrolled
+              ? "max-w-[1450px] px-6 lg:px-10 justify-between gap-4 xl:max-w-none xl:px-0 xl:justify-center xl:gap-0"
+              : "max-w-[1450px] px-6 lg:px-10 justify-between gap-4"
+          }`}
+        >
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3.5 group shrink-0 py-0.5">
+          <Link
+            href="/"
+            className={`flex items-center group shrink-0 overflow-hidden transition-all duration-300 ease-in-out ${
+              scrolled
+                ? "gap-3.5 py-0.5 xl:w-0 xl:max-w-0 xl:opacity-0 xl:pointer-events-none xl:py-0 xl:gap-0"
+                : "gap-3.5 py-0.5 xl:max-w-[420px] xl:opacity-100"
+            }`}
+          >
             <Image
               src="/images/logo/its-logo-navbar.svg"
               alt="Innovative Thermal Solutions - ITS Cooling Logo"
@@ -132,7 +150,11 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Nav Links & Interactive Dropdowns */}
-          <div className="hidden xl:flex items-center gap-7 2xl:gap-9 text-[15px] font-sans">
+          <div
+            className={`hidden xl:flex items-center text-[15px] font-sans transition-all duration-300 ease-in-out ${
+              scrolled ? "gap-5 2xl:gap-6" : "gap-7 2xl:gap-9"
+            }`}
+          >
             {/* Products Dropdown */}
             <div
               className="relative"
@@ -354,7 +376,11 @@ export function Navigation() {
           </div>
 
           {/* Desktop Right CTA matching .btn of reference */}
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <div
+            className={`hidden lg:flex items-center gap-4 shrink-0 transition-all duration-300 ease-in-out ${
+              scrolled ? "xl:ml-6" : ""
+            }`}
+          >
             <a
               href="mailto:Engineering@itscooling.com?subject=Engineering%20Inquiry%20-%20ITS%20Cooling"
               className="inline-flex items-center justify-between gap-3 px-6 py-3 bg-[#00747a] hover:bg-[#005d62] text-white text-[15px] font-semibold tracking-normal rounded-[3px] transition-all transform hover:-translate-y-0.5 shadow-sm"
