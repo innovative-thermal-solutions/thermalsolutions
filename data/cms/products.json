@@ -86,7 +86,7 @@
     "image": "/images/portfolio/copper-embedded-cold-plate.webp",
     "tag": "LIQUID COOLED / EMBEDDED TUBE",
     "short": "An economical route to liquid cooling.",
-    "description": "Continuous copper tubing pressed or epoxied into a machined aluminum base plate, eliminating fluid-to-aluminum contact while offering high heat extraction.",
+    "description": "Continuous copper tubing pressed and epoxied into a machined aluminum base plate, eliminating fluid-to-aluminum contact while offering high heat extraction.",
     "material": "Aluminum base with seamless copper tubing (C12200)",
     "construction": "CNC channel milling with mechanical expansion embedding",
     "application": "Laser diodes, power supplies and medical electronics",
