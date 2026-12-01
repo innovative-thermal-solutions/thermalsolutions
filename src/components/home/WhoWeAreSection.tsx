@@ -13,7 +13,7 @@ export function WhoWeAreSection({ content: _content }: Props) {
   return (
     <section
       id="who-we-are"
-      className="relative w-full bg-[#091012] text-white border-b border-white/10 overflow-hidden"
+      className="relative w-full bg-[#12333b] text-white border-b border-[#1b4651] overflow-hidden"
     >
       {/* Subtle engineering grid */}
       <div
