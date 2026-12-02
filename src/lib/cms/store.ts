@@ -109,13 +109,24 @@ function triggerRevalidations(filename: string) {
   }
 }
 
+const TMP_DIR = "/tmp/its-cms";
+
 export function readJsonFile<T>(filename: string, fallback: T): T {
   try {
+    if (memCache.has(filename)) {
+      return memCache.get(filename) as T;
+    }
+
+    const tmpPath = path.join(TMP_DIR, filename);
+    if (fs.existsSync(tmpPath)) {
+      const content = fs.readFileSync(tmpPath, "utf-8");
+      const parsed = JSON.parse(content) as T;
+      memCache.set(filename, parsed);
+      return parsed;
+    }
+
     const filePath = path.join(DATA_DIR, filename);
     if (!fs.existsSync(filePath)) {
-      if (memCache.has(filename)) {
-        return memCache.get(filename) as T;
-      }
       return fallback;
     }
     const content = fs.readFileSync(filePath, "utf-8");
@@ -136,14 +147,22 @@ export function writeJsonFile<T>(filename: string, data: T): boolean {
     memCache.set(filename, data);
     const content = JSON.stringify(data, null, 2);
 
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    const filePath = path.join(DATA_DIR, filename);
     try {
-      fs.writeFileSync(filePath, content, "utf-8");
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      fs.writeFileSync(path.join(DATA_DIR, filename), content, "utf-8");
     } catch {
-      // In read-only serverless filesystems, disk write fails, but memCache + GitHub succeeds
+      // In read-only serverless filesystems (Vercel), DATA_DIR write fails; use /tmp + memCache + GitHub
+    }
+
+    try {
+      if (!fs.existsSync(TMP_DIR)) {
+        fs.mkdirSync(TMP_DIR, { recursive: true });
+      }
+      fs.writeFileSync(path.join(TMP_DIR, filename), content, "utf-8");
+    } catch {
+      // Ignore if /tmp write fails
     }
 
     // Persist to GitHub in background
