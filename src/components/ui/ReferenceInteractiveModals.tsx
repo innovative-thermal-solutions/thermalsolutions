@@ -211,6 +211,40 @@ export function ReferenceInteractiveModals() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [enlargedImage]);
 
+  const [products, setProducts] = useState<SolutionProduct[]>(REFERENCE_PRODUCTS);
+
+  useEffect(() => {
+    fetch("/api/admin/products", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && Array.isArray(data.products)) {
+          setProducts(
+            REFERENCE_PRODUCTS.map((refProd) => {
+              const cmsMatch = data.products.find(
+                (p: any) =>
+                  p.id === refProd.id ||
+                  p.slug === refProd.id ||
+                  (p.name && p.name.toLowerCase() === refProd.name.toLowerCase())
+              );
+              if (!cmsMatch) return refProd;
+              return {
+                ...refProd,
+                name: cmsMatch.name || refProd.name,
+                tag: cmsMatch.categoryTag || refProd.tag,
+                material: cmsMatch.material || refProd.material,
+                construction: cmsMatch.construction || refProd.construction,
+                short: cmsMatch.shortSummary || refProd.short,
+                description: cmsMatch.fullDescription || refProd.description,
+                image: cmsMatch.image || refProd.image,
+                application: cmsMatch.application || refProd.application,
+              };
+            })
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   useEffect(() => {
     const handleTrigger = (e: any) => {
       const { type, payload } = e.detail || {};
@@ -224,14 +258,14 @@ export function ReferenceInteractiveModals() {
         setFinderForm({ loop: "", challenge: "" });
         setFinderOpen(true);
       } else if (type === "open-product-detail") {
-        const prod = REFERENCE_PRODUCTS.find((p) => p.id === payload?.id);
+        const prod = products.find((p) => p.id === payload?.id);
         if (prod) {
           setDetailModal({ open: true, type: "product", product: prod });
         }
       } else if (type === "open-bus-detail") {
         setDetailModal({ open: true, type: "bus" });
       } else if (type === "open-compare") {
-        const prods = REFERENCE_PRODUCTS.filter((p) => payload?.ids?.includes(p.id));
+        const prods = products.filter((p) => payload?.ids?.includes(p.id));
         setDetailModal({ open: true, type: "compare", compareProducts: prods });
       } else if (type === "open-fsw-detail") {
         setDetailModal({ open: true, type: "fsw" });
@@ -244,7 +278,7 @@ export function ReferenceInteractiveModals() {
 
     window.addEventListener("its-reference-modal", handleTrigger);
     return () => window.removeEventListener("its-reference-modal", handleTrigger);
-  }, []);
+  }, [products]);
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -283,7 +317,7 @@ export function ReferenceInteractiveModals() {
       prodId = finderForm.challenge === "hotspots" ? "heatpipe" : finderForm.challenge === "simple" ? "extruded" : "skived";
     }
 
-    const prod = REFERENCE_PRODUCTS.find((p) => p.id === prodId) || REFERENCE_PRODUCTS[0];
+    const prod = products.find((p) => p.id === prodId) || products[0];
     setFinderResult({
       title: prod.name,
       description: prod.description,
