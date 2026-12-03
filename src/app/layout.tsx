@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { CookieBanner } from "@/components/common/CookieBanner";
 
 const dmSans = DM_Sans({
   variable: "--font-sans",
@@ -73,6 +74,7 @@ export default function RootLayout({
         className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#f8faf9] text-[#141f22] selection:bg-[#00747a] selection:text-[#0f1719] min-h-screen flex flex-col relative`}
       >
         <SiteShell>{children}</SiteShell>
+        <CookieBanner />
       </body>
     </html>
   );

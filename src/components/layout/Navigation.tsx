@@ -160,7 +160,7 @@ export function Navigation() {
 
           {/* Desktop Nav Links & Interactive Dropdowns */}
           <div
-            className={`hidden xl:flex items-center text-[15px] font-sans transition-all duration-300 ease-in-out ${
+            className={`hidden lg:flex items-center text-[13px] xl:text-[15px] font-sans transition-all duration-300 ease-in-out ${
               scrolled ? "gap-5 2xl:gap-6" : "gap-7 2xl:gap-9"
             }`}
           >
@@ -403,7 +403,7 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className="xl:hidden p-2 text-[#cfdbd8] hover:text-[#00747a] transition-colors cursor-pointer"
+            className="lg:hidden p-2 text-[#cfdbd8] hover:text-[#00747a] transition-colors cursor-pointer"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
           >
@@ -419,7 +419,7 @@ export function Navigation() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="xl:hidden bg-[#0d1618] border-b border-white/15 px-6 py-8 overflow-y-auto max-h-[85vh] shadow-2xl text-white"
+            className="lg:hidden bg-[#0d1618] border-b border-white/15 px-6 py-8 overflow-y-auto max-h-[85vh] shadow-2xl text-white"
           >
             <div className="flex flex-col space-y-4">
               <span className="text-[11px] font-mono uppercase tracking-widest text-[#00747a] font-bold">

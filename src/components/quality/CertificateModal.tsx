@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ZoomIn, X, ExternalLink, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { ZoomIn, ZoomOut, RotateCcw, X, ExternalLink, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 interface CertificateModalProps {
   imageSrc: string;
@@ -22,6 +22,7 @@ export function CertificateCard({
   aspectRatio = "aspect-[3/4]",
 }: CertificateModalProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [zoom, setZoom] = useState(1);
 
   return (
     <>
@@ -123,7 +124,37 @@ export function CertificateCard({
               </div>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))}
+                  disabled={zoom <= 1}
+                  className="p-2 text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
+                  title="Zoom Out"
+                >
+                  <ZoomOut className="w-4 h-4" />
+                </button>
+                <span className="text-xs font-mono text-slate-300 w-12 text-center">
+                  {Math.round(zoom * 100)}%
+                </span>
+                <button
+                  onClick={() => setZoom((z) => Math.min(3, Number((z + 0.5).toFixed(2))))}
+                  disabled={zoom >= 3}
+                  className="p-2 text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
+                  title="Zoom In"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setZoom(1)}
+                  disabled={zoom === 1}
+                  className="p-2 text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
+                  title="Reset Zoom"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    setZoom(1);
+                  }}
                   className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
                   title="Close"
                 >
@@ -133,15 +164,19 @@ export function CertificateCard({
             </div>
 
             {/* Modal Image Body */}
-            <div className="relative flex-1 min-h-[500px] max-h-[78vh] p-4 bg-slate-900 flex items-center justify-center overflow-auto">
-              <div className="relative w-full h-full min-h-[500px]">
-                <Image
+            <div className="relative flex-1 min-h-[500px] max-h-[82vh] p-4 sm:p-6 bg-slate-900 flex items-start justify-center overflow-auto">
+              <div
+                onClick={() => setZoom((z) => (z < 2 ? 2 : 1))}
+                style={{
+                  transform: `scale(${zoom})`,
+                  transformOrigin: "top center",
+                }}
+                className="relative w-full max-w-3xl transition-transform duration-200 cursor-zoom-in"
+              >
+                <img
                   src={imageSrc}
                   alt={title}
-                  fill
-                  className="object-contain"
-                  sizes="100vw"
-                  priority
+                  className="w-full h-auto rounded-lg shadow-lg bg-white"
                 />
               </div>
             </div>

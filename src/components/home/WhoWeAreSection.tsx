@@ -50,13 +50,13 @@ export function WhoWeAreSection({ content }: Props) {
       <div className="absolute right-[8%] top-[18%] w-[520px] h-[520px] bg-[#00747a]/20 rounded-full blur-[160px] pointer-events-none" />
 
       {/* Animated Serpentine Cooling Loop Channel on the right */}
-      <div className="hidden lg:block absolute right-0 top-6 bottom-24 w-[48%] pointer-events-none opacity-65">
+      <div className="hidden lg:flex justify-end items-center absolute right-0 top-6 bottom-24 w-[48%] max-w-[680px] pointer-events-none opacity-65">
         <svg
           viewBox="0 0 600 500"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-full"
-          preserveAspectRatio="none"
+          preserveAspectRatio="xMaxYMid meet"
         >
           {/* Outer channel casing */}
           <path
