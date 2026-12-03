@@ -114,15 +114,11 @@ export function ReferenceCaseStudiesSection() {
                     </span>
                   </div>
 
-                  {/* Divider Line & Handle */}
+                  {/* Divider Line */}
                   <div
                     className="absolute top-0 bottom-0 w-[2px] bg-[#00747a] shadow-[0_0_8px_rgba(8,127,131,0.5)] z-20 pointer-events-none"
                     style={{ left: `${sliderPos}%` }}
-                  >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-[#00747a] text-[#141f22] border-2 border-white flex items-center justify-center text-xs font-bold shadow-md">
-                      ↔
-                    </div>
-                  </div>
+                  />
                 </div>
 
                 {/* 2. Temperature Scale Bar: cleanly separated on the right so it NEVER overlaps or clips */}
