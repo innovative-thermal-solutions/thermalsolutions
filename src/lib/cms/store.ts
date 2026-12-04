@@ -110,6 +110,13 @@ function triggerRevalidations(filename: string) {
 }
 
 const TMP_DIR = "/tmp/its-cms";
+let pendingSync: Promise<void> | null = null;
+
+export async function waitForCMSSync(): Promise<void> {
+  if (pendingSync) {
+    await pendingSync.catch(() => {});
+  }
+}
 
 export function readJsonFile<T>(filename: string, fallback: T): T {
   try {
@@ -165,8 +172,8 @@ export function writeJsonFile<T>(filename: string, data: T): boolean {
       // Ignore if /tmp write fails
     }
 
-    // Persist to GitHub in background
-    syncToGitHub(filename, content).catch(() => {});
+    // Persist to GitHub and track promise so API routes can await completion
+    pendingSync = syncToGitHub(filename, content).catch(() => {});
 
     // Revalidate Next.js cache so updates are immediately visible
     triggerRevalidations(filename);
