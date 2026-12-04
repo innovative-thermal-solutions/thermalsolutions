@@ -227,21 +227,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* 5. ERA Logo Section */}
-      <section className="w-full py-10 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-[1240px] mx-auto px-6 text-center flex flex-col items-center justify-center">
-          <div className="p-3 bg-white border border-slate-200 rounded-lg shadow-2xs inline-block">
-            <Image
-              src="/images/certifications/ERA.jpg"
-              alt="ERA Certification Logo"
-              width={160}
-              height={80}
-              className="h-auto w-auto max-h-16 object-contain"
-            />
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

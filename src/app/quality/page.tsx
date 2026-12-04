@@ -252,25 +252,6 @@ export default function QualityPage() {
                   </p>
                 </div>
               </div>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="/images/quality/iso-9001-cert-1.png"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#01747A] hover:bg-[#004d52] text-white text-xs font-mono uppercase tracking-wider font-semibold rounded-lg transition-colors shadow-sm"
-                >
-                  <FileCheck className="w-4 h-4" />
-                  <span>View Official Certificate</span>
-                </a>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-slate-50 text-slate-800 text-xs font-mono uppercase tracking-wider font-semibold rounded-lg border border-[#d8dedf] transition-colors"
-                >
-                  <span>Request Quality Pack</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
             </div>
 
             {/* Right Certificate Card */}
