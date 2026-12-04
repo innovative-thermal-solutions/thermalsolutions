@@ -54,7 +54,7 @@ async function syncToGitHub(filename: string, content: string): Promise<void> {
     }
 
     const payload: { message: string; content: string; sha?: string } = {
-      message: `CMS: update ${filename} [skip ci]`,
+      message: `CMS: update ${filename}`,
       content: Buffer.from(content).toString("base64"),
     };
     if (sha) {
