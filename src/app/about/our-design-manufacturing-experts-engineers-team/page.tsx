@@ -61,7 +61,7 @@ export default function OurTeamPage() {
   };
 
   const otherMembers = cmsTeam.filter((m) => m.id !== "ahmed-zaghlol" && !m.featured);
-  const activeMembers = otherMembers.length > 0 ? otherMembers : DEFAULT_TEAM_MEMBERS;
+  const activeMembers = otherMembers;
   return (
     <main id="main-content" className="w-full min-h-screen bg-[#f8faf9] text-[#141f22]">
       {/* 1. Standard Hero Banner */}

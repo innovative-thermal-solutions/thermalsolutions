@@ -152,7 +152,7 @@ const PROCESS_STEPS = [
 
 export default function CapabilitiesPage() {
   const cmsChapters = getCMSCapabilities();
-  const activeChapters = (cmsChapters && cmsChapters.length > 0 ? cmsChapters : CHAPTERS) as CapabilityChapter[];
+  const activeChapters = (cmsChapters ?? CHAPTERS) as CapabilityChapter[];
   return (
     <main id="main-content" className="w-full min-h-screen bg-[#f8faf9] text-[#141f22] overflow-hidden">
       {/* 01 PAGE HERO */}

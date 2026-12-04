@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export default function CaseStudiesPage() {
   const cmsCaseStudies = getCMSCaseStudies();
-  const allStudies = cmsCaseStudies && cmsCaseStudies.length > 0 ? cmsCaseStudies : CASE_STUDIES;
+  const allStudies = cmsCaseStudies ?? CASE_STUDIES;
   return (
     <main id="main-content" className="w-full min-h-screen bg-slate-50 pt-28 pb-24">
       {/* Header */}
