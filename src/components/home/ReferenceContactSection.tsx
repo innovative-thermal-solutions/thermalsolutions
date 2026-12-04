@@ -89,7 +89,7 @@ export function ReferenceContactSection({ content }: Props) {
           </div>
 
           <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-slate-500 text-[11px]">
-            <span>Production Hours</span>
+            <span>Office Hours</span>
             <span className="text-[#00747a] font-semibold">{contactData.hours}</span>
           </div>
         </div>

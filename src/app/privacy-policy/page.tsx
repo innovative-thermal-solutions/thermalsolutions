@@ -73,10 +73,10 @@ export default function PrivacyPolicyPage() {
               You have the right to request access to, correction of, or deletion of your personal
               data held by us. To exercise these rights, please contact us at{" "}
               <a
-                href="mailto:sales@itscooling.com"
+                href="mailto:Engineering@itscooling.com"
                 className="text-[#00747a] underline hover:text-[#141f22]"
               >
-                sales@itscooling.com
+                Engineering@itscooling.com
               </a>
               .
             </p>

@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export default function EventsPage() {
   const cmsEvents = getCMSEvents();
-  const allEvents = cmsEvents.length > 0 ? cmsEvents : TRADE_SHOW_EVENTS;
+  const allEvents = cmsEvents;
 
   const events2026 = allEvents.filter((e) => e.year === 2026);
   const events2027 = allEvents.filter((e) => e.year === 2027);
