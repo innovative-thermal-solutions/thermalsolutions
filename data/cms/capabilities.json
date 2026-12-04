@@ -4,7 +4,7 @@
     "num": "01",
     "category": "Engineering",
     "title": "Thermal Simulation",
-    "subtitle": "Understand all the thermal challenge before committing to hardware.",
+    "subtitle": "Understand all of the thermal challenge before committing to hardware.",
     "description": "In-house thermal analysis supports evaluation of heat transfer, temperature distribution, coolant strategy and system behaviour throughout development.",
     "tags": [
       "Heat-transfer evaluation",
