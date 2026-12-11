@@ -215,7 +215,7 @@ export function Footer() {
               Terms of use
             </Link>
             <span>·</span>
-            <Link href="/privacy-policy#accessibility" className="hover:text-white transition-colors">
+            <Link href="/accessibility" className="hover:text-white transition-colors">
               Accessibility
             </Link>
             <span>·</span>
