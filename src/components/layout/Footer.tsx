@@ -194,7 +194,31 @@ export function Footer() {
             <span className="hidden md:inline text-[#9da8a9]">Guelph, Ontario, Canada</span>
           </div>
 
-          <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
+          <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy policy
+            </Link>
+            <span>·</span>
+            <Link href="/privacy-policy#cookies" className="hover:text-white transition-colors">
+              Cookie policy
+            </Link>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("its-open-cookie-settings"))}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Cookie settings
+            </button>
+            <span>·</span>
+            <Link href="/privacy-policy#terms" className="hover:text-white transition-colors">
+              Terms of use
+            </Link>
+            <span>·</span>
+            <Link href="/privacy-policy#accessibility" className="hover:text-white transition-colors">
+              Accessibility
+            </Link>
+            <span>·</span>
             <a href="#home" className="hover:text-white transition-colors">
               Back to top ↑
             </a>

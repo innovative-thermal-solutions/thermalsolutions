@@ -17,6 +17,10 @@ export function CookieBanner() {
     } catch {
       // Ignore storage errors
     }
+
+    const onOpenSettings = () => setVisible(true);
+    window.addEventListener("its-open-cookie-settings", onOpenSettings);
+    return () => window.removeEventListener("its-open-cookie-settings", onOpenSettings);
   }, []);
 
   const handleChoice = (choice: "all" | "essential") => {
