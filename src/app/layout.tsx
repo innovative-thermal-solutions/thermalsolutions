@@ -3,6 +3,8 @@ import { DM_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { CookieBanner } from "@/components/common/CookieBanner";
+import { GoogleAnalytics } from "@/components/common/GoogleAnalytics";
+import { Analytics } from "@vercel/analytics/next";
 
 const dmSans = DM_Sans({
   variable: "--font-sans",
@@ -75,6 +77,8 @@ export default function RootLayout({
       >
         <SiteShell>{children}</SiteShell>
         <CookieBanner />
+        <GoogleAnalytics />
+        <Analytics />
       </body>
     </html>
   );

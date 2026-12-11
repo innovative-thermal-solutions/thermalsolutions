@@ -29,6 +29,7 @@ export function CookieBanner() {
         STORAGE_KEY,
         JSON.stringify({ choice, timestamp: new Date().toISOString() })
       );
+      window.dispatchEvent(new CustomEvent("its-cookie-consent-updated"));
     } catch {
       // Ignore storage errors
     }
