@@ -219,6 +219,10 @@ export function Footer() {
               Accessibility
             </Link>
             <span>·</span>
+            <Link href="/site-map" className="hover:text-white transition-colors">
+              Site Map
+            </Link>
+            <span>·</span>
             <a href="#home" className="hover:text-white transition-colors">
               Back to top ↑
             </a>
