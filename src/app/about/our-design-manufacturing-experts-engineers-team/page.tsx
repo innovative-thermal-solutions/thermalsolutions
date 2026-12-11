@@ -130,8 +130,8 @@ export default function OurTeamPage() {
                   <span className="text-slate-600">Years Experience</span>
                 </div>
                 <div className="bg-white border border-[#d8dedf] rounded-lg p-3 text-center">
-                  <span className="block text-lg font-bold text-[#00747a]">3</span>
-                  <span className="text-slate-600">Patent Innovations</span>
+                  <span className="block text-lg font-bold text-[#00747a]">2</span>
+                  <span className="text-slate-600">patents</span>
                 </div>
               </div>
             </div>
