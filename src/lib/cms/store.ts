@@ -333,7 +333,7 @@ export function getCMSHomepage(): CMSHomePageContent {
           title: "Test & deliver",
           description:
             "Experiments and prototype evaluation check thermal performance against your project requirements before moving toward production.",
-          image: "/assets/liquid-assembly.webp",
+          image: "/images/workflow/test-deliver.png",
           caption: "FROM PROTOTYPE TO PRODUCTION.",
         },
       ],
