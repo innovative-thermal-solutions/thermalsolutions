@@ -70,25 +70,27 @@ export default function EventsPage() {
       {/* 2. Events Content Grid in Crisp Light Theme */}
       <div id="events-list" className="w-full max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-14 py-20">
         {/* 2026 Section */}
-        <div className="mb-20">
-          <div className="flex items-center justify-between pb-4 mb-10 border-b border-slate-200">
-            <div className="flex items-center gap-3">
-              <span className="text-3xl sm:text-4xl font-bold font-['Space_Grotesk'] text-[#141f22]">2026</span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-[#e6f4f5] text-[#00747a] border border-[#00747a]/20 font-bold">
-                Upcoming Shows
+        {events2026.length > 0 && (
+          <div className="mb-20">
+            <div className="flex items-center justify-between pb-4 mb-10 border-b border-slate-200">
+              <div className="flex items-center gap-3">
+                <span className="text-3xl sm:text-4xl font-bold font-['Space_Grotesk'] text-[#141f22]">2026</span>
+                <span className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-[#e6f4f5] text-[#00747a] border border-[#00747a]/20 font-bold">
+                  Upcoming Shows
+                </span>
+              </div>
+              <span className="text-xs font-mono text-slate-500 uppercase tracking-wider">
+                {events2026.length} Scheduled Event
               </span>
             </div>
-            <span className="text-xs font-mono text-slate-500 uppercase tracking-wider">
-              {events2026.length} Scheduled Event
-            </span>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {events2026.map((event) => (
-              <LightEventCard key={event.id} event={event} />
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {events2026.map((event) => (
+                <LightEventCard key={event.id} event={event} />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 2027 Section */}
         <div className="mb-20">
