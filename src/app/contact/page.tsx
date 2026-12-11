@@ -265,6 +265,15 @@ export default function ContactPage() {
                   />
                 </div>
 
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  We use the information you submit solely to review your thermal engineering
+                  inquiry and respond to your request. Read our{" "}
+                  <Link href="/privacy-policy" className="text-[#00747a] underline hover:text-[#141f22]">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
+
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
