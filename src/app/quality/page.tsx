@@ -266,7 +266,7 @@ export default function QualityPage() {
                     { label: "Standard", value: "ISO 9001:2015" },
                     { label: "Cert #", value: "0181103" },
                     { label: "Accreditation", value: "ANAB / Intertek" },
-                    { label: "Valid Through", value: "January 2027" },
+                    { label: "Valid Through", value: "September 2029" },
                   ]}
                 />
               </div>
