@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-const STORAGE_KEY = "its_cookie_consent";
+const STORAGE_KEY = "its_cookie_consent_v2";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);

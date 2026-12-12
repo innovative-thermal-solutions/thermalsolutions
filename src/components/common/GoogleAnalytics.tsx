@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Script from "next/script";
 
-const STORAGE_KEY = "its_cookie_consent";
+const STORAGE_KEY = "its_cookie_consent_v2";
 
 export function GoogleAnalytics() {
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;

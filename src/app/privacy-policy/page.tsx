@@ -41,21 +41,34 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section>
+          <section id="cookies" className="scroll-mt-28">
             <h2 className="text-xl font-serif font-medium text-[#141f22] mb-3">
-              2. Cookies &amp; Essential Storage (GDPR Compliance)
+              2. Cookie Policy &amp; Analytics (GDPR Compliance)
             </h2>
             <p>
               We use essential browser storage and cookies required for core site functionality and
-              admin authentication. Non-essential analytics or preference cookies are only used if you
-              explicitly choose <strong>Accept All</strong> on our cookie banner. You can change your
-              preference at any time by clearing your browser storage.
+              admin authentication. Vercel Web Analytics runs privacy-first, cookieless aggregated
+              metrics for all visitors. Google Analytics 4 (with 14-month data retention) only loads
+              after you explicitly choose <strong>Accept All</strong> on our cookie banner. You can
+              update your preference at any time via <strong>Cookie settings</strong> in the footer.
+            </p>
+          </section>
+
+          <section id="terms" className="scroll-mt-28">
+            <h2 className="text-xl font-serif font-medium text-[#141f22] mb-3">
+              3. Terms of Use
+            </h2>
+            <p>
+              All technical specifications, CAD previews, thermal performance data, and product
+              documentation on this website are provided for informational purposes. Final hardware
+              specifications and tolerances are governed by formal engineering drawings and
+              statements of work issued by Innovative Thermal Solutions Inc.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-serif font-medium text-[#141f22] mb-3">
-              3. Canada&apos;s Anti-Spam Legislation (CASL)
+              4. Canada&apos;s Anti-Spam Legislation (CASL)
             </h2>
             <p>
               In accordance with CASL, Innovative Thermal Solutions Inc. only sends commercial
@@ -67,7 +80,7 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="text-xl font-serif font-medium text-[#141f22] mb-3">
-              4. Your Rights (EU GDPR &amp; Canadian PIPEDA)
+              5. Your Rights (EU GDPR &amp; Canadian PIPEDA)
             </h2>
             <p>
               You have the right to request access to, correction of, or deletion of your personal
