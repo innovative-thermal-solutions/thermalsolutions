@@ -131,8 +131,8 @@ const turnkeySteps = [
   },
   {
     num: "04",
-    title: "Quality & Helium Leak Test",
-    desc: "Every cold plate undergoes coordinate measuring (CMM) and 100% helium mass-spec leak verification.",
+    title: "Quality & Verification",
+    desc: "Every cold plate undergoes coordinate measuring (CMM) and rigorous quality verification.",
     icon: ShieldCheck,
   },
 ];

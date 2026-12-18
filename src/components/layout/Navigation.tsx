@@ -164,6 +164,18 @@ export function Navigation() {
               scrolled ? "gap-5 2xl:gap-6" : "gap-7 2xl:gap-9"
             }`}
           >
+            {/* Home Link */}
+            <Link
+              href="/"
+              className={`text-[15px] font-semibold transition-colors py-2 ${
+                pathname === "/"
+                  ? "text-teal-300"
+                  : "text-[#e2ece9] hover:text-white"
+              }`}
+            >
+              Home
+            </Link>
+
             {/* Products Dropdown */}
             <div
               className="relative"
@@ -426,6 +438,15 @@ export function Navigation() {
                 Navigation
               </span>
               <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`text-base font-bold transition-colors ${
+                  pathname === "/" ? "text-teal-300" : "text-white hover:text-teal-300"
+                }`}
+              >
+                Home
+              </Link>
+              <Link
                 href="/products"
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-base font-bold text-white hover:text-teal-300 transition-colors"
@@ -450,7 +471,7 @@ export function Navigation() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-base font-bold text-white hover:text-teal-300 transition-colors pt-1"
               >
-                Portfolio
+                Product Gallery
               </Link>
 
               <Link
