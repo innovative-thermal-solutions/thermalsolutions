@@ -17,14 +17,15 @@ import {
   HelpCircle,
   Compass
 } from "lucide-react";
-import { 
-  getCMSProducts, 
-  getCMSCapabilities, 
-  getCMSTeam, 
-  getCMSMediaAssets, 
+import {
+  getCMSProducts,
+  getCMSCapabilities,
+  getCMSTeam,
+  getCMSMediaAssets,
   getCMSSiteSettings,
-  getCMSCaseStudies 
+  getCMSCaseStudies,
 } from "@/lib/cms/store";
+import { VisualMirrorEditor } from "@/components/admin/VisualMirrorEditor";
 
 export default function AdminDashboardPage() {
   const products = getCMSProducts();
@@ -43,6 +44,9 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto w-full">
+      {/* Visual Mirror Inline WYSIWYG CMS */}
+      <VisualMirrorEditor />
+
       {/* Top Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
