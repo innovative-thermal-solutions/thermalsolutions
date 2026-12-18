@@ -48,10 +48,11 @@ export function CookieBanner() {
         Cookie &amp; Privacy Notice
       </p>
       <p className="text-xs text-slate-300 leading-relaxed mb-4">
-        We use essential cookies for site functionality and optional cookies to improve your
-        experience. Read our{" "}
-        <Link href="/privacy-policy" className="text-[#54c4cb] underline hover:text-white">
-          Privacy Policy
+        We use essential cookies to run this site. With your permission, we&apos;d also use Google
+        Analytics cookies to see which pages are most useful. Nothing optional runs until you
+        choose. Read our{" "}
+        <Link href="/privacy-policy#cookies" className="text-[#54c4cb] underline hover:text-white">
+          Cookie Policy
         </Link>
         .
       </p>
