@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { revalidatePath } from "next/cache";
+import { supabase, isSupabaseConfigured } from "./supabase";
 import {
   CMSProduct,
   CMSCapability,
@@ -187,15 +188,52 @@ export function writeJsonFile<T>(filename: string, data: T): boolean {
 
 // Generic helpers
 export async function readCMSData<T>(filename: string): Promise<T | null> {
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { data, error } = await supabase
+        .from("cms_data")
+        .select("data")
+        .eq("filename", filename)
+        .maybeSingle();
+      if (!error && data?.data !== undefined) {
+        memCache.set(filename, data.data);
+        return data.data as T;
+      }
+    } catch (err) {
+      console.error(`Supabase read failed for ${filename}:`, err);
+    }
+  }
   return readJsonFile<T | null>(filename, null);
 }
 
 export async function writeCMSData<T>(filename: string, data: T): Promise<boolean> {
+  let supabaseOk = true;
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase
+        .from("cms_data")
+        .upsert(
+          { filename, data, updated_at: new Date().toISOString() },
+          { onConflict: "filename" }
+        );
+      if (error) {
+        supabaseOk = false;
+        console.error(`Supabase write failed for ${filename}:`, error.message);
+      }
+    } catch (err) {
+      supabaseOk = false;
+      console.error(`Supabase write error for ${filename}:`, err);
+    }
+  }
   const ok = writeJsonFile(filename, data);
   if (ok) {
     await waitForCMSSync();
   }
-  return ok;
+  return ok && supabaseOk;
+}
+
+export async function getCMSCaseStudiesAsync(): Promise<CMSCaseStudy[] | null> {
+  return readCMSData<CMSCaseStudy[]>("case_studies.json");
 }
 
 // Products

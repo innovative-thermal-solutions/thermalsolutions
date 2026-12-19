@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight, ShieldCheck, CheckCircle2, TrendingDown, Layers, Zap } from "lucide-react";
 import { CASE_STUDIES } from "@/data/companyContent";
 import { SubpageCta } from "@/components/common/SubpageCta";
-import { getCMSCaseStudies } from "@/lib/cms/store";
+import { getCMSCaseStudiesAsync } from "@/lib/cms/store";
 
 export const metadata = {
   title: "Case Studies | Real Thermal Engineering Results | ITS Cooling",
@@ -13,8 +13,8 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function CaseStudiesPage() {
-  const cmsCaseStudies = getCMSCaseStudies();
+export default async function CaseStudiesPage() {
+  const cmsCaseStudies = await getCMSCaseStudiesAsync();
   const allStudies = cmsCaseStudies ?? CASE_STUDIES;
   return (
     <main id="main-content" className="w-full min-h-screen bg-slate-50 pt-28 pb-24">
