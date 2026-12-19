@@ -199,7 +199,7 @@ export function Footer() {
               Privacy policy
             </Link>
             <span>·</span>
-            <Link href="/privacy-policy#cookies" className="hover:text-white transition-colors">
+            <Link href="/cookie-policy" className="hover:text-white transition-colors">
               Cookie policy
             </Link>
             <span>·</span>
@@ -211,7 +211,7 @@ export function Footer() {
               Cookie settings
             </button>
             <span>·</span>
-            <Link href="/privacy-policy#terms" className="hover:text-white transition-colors">
+            <Link href="/terms" className="hover:text-white transition-colors">
               Terms of use
             </Link>
             <span>·</span>

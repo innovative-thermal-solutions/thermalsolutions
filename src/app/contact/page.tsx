@@ -153,10 +153,14 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                    <label
+                      htmlFor="contact-first-name"
+                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2"
+                    >
                       First Name <span className="text-red-500">*</span>
                     </label>
                     <input
+                      id="contact-first-name"
                       type="text"
                       required
                       placeholder="First name"
@@ -169,10 +173,14 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                    <label
+                      htmlFor="contact-last-name"
+                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2"
+                    >
                       Last Name <span className="text-red-500">*</span>
                     </label>
                     <input
+                      id="contact-last-name"
                       type="text"
                       required
                       placeholder="Last name"
@@ -187,10 +195,14 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2"
+                    >
                       Email Address <span className="text-red-500">*</span>
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="name@company.com"
@@ -203,10 +215,14 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2"
+                    >
                       Cell Phone
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       placeholder="+1 (xxx) xxx-xxxx"
                       value={formData.phone}
@@ -220,10 +236,14 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                    <label
+                      htmlFor="contact-organization"
+                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2"
+                    >
                       Your Organization (if Any)
                     </label>
                     <input
+                      id="contact-organization"
                       type="text"
                       placeholder="Company or institution"
                       value={formData.organization}
@@ -235,10 +255,14 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                    <label
+                      htmlFor="contact-address"
+                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2"
+                    >
                       Organization Address
                     </label>
                     <input
+                      id="contact-address"
                       type="text"
                       placeholder="City, State/Province, Country"
                       value={formData.address}
@@ -251,10 +275,14 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2"
+                  >
                     Message / Thermal Project Specifications
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     placeholder="Tell us about heat load, target temperatures, flow rates, cooling type (air vs liquid), or packaging restrictions..."
                     value={formData.message}
@@ -266,18 +294,31 @@ export default function ContactPage() {
                 </div>
 
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  We use the information you submit solely to review your thermal engineering
-                  inquiry and respond to your request. Read our{" "}
+                  We use the information in this form to answer your inquiry and prepare a quote.
+                  Files are handled as confidential and stored with our service providers, which may
+                  be outside Canada. See our{" "}
                   <Link href="/privacy-policy" className="text-[#00747a] underline hover:text-[#141f22]">
-                    Privacy Policy
+                    Privacy policy
                   </Link>
                   .
                 </p>
 
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Confidentiality &amp; NDAs respected.</span>
+                  <div className="flex flex-col gap-1 text-xs font-mono text-slate-500">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Confidentiality &amp; NDAs respected.</span>
+                    </div>
+                    <span className="pl-6 font-sans text-[11px] text-slate-500">
+                      Do not upload export-controlled data;{" "}
+                      <Link
+                        href="/terms#what-you-send-us"
+                        className="text-[#00747a] underline hover:text-[#141f22]"
+                      >
+                        see terms &sect;3
+                      </Link>
+                      .
+                    </span>
                   </div>
 
                   <button
