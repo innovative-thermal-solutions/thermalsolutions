@@ -226,7 +226,9 @@ export async function writeCMSData<T>(filename: string, data: T): Promise<boolea
     }
   }
   const ok = writeJsonFile(filename, data);
-  if (ok) {
+  // When Supabase is configured and succeeded, return immediately for instant updates
+  // instead of blocking on the slower GitHub backup commit.
+  if (ok && !(isSupabaseConfigured && supabase && supabaseOk)) {
     await waitForCMSSync();
   }
   return ok && supabaseOk;
