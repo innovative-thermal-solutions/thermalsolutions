@@ -191,7 +191,11 @@ export async function readCMSData<T>(filename: string): Promise<T | null> {
 }
 
 export async function writeCMSData<T>(filename: string, data: T): Promise<boolean> {
-  return writeJsonFile(filename, data);
+  const ok = writeJsonFile(filename, data);
+  if (ok) {
+    await waitForCMSSync();
+  }
+  return ok;
 }
 
 // Products
