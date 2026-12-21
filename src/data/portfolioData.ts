@@ -2,6 +2,7 @@ export interface PortfolioItem {
   id: string;
   name: string;
   family: "air" | "liquid" | "electrical";
+  youtubeUrl?: string;
   image: string;
   tag?: string;
   short: string;

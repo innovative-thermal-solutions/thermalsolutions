@@ -38,12 +38,28 @@ export default function AdminNewslettersPage() {
     setSubscribers((prev) => prev.filter((s) => s.id !== id));
   };
 
-  const handleSendDraft = (e: React.FormEvent) => {
+  const handleSendDraft = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subject.trim() || !body.trim()) return;
-    setStatusMessage(
-      `Draft "${subject}" prepared for ${subscribers.length} subscriber(s). Connect an email provider (e.g., Resend or SendGrid) via env keys to dispatch live emails.`
-    );
+    if (subscribers.length === 0) {
+      setStatusMessage("Add at least one subscriber before sending.");
+      return;
+    }
+    try {
+      const res = await fetch("/api/admin/newsletters/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subject,
+          content: body,
+          recipients: subscribers.map((s) => s.email),
+        }),
+      });
+      const data = await res.json();
+      setStatusMessage(data.message || data.error || "Request completed.");
+    } catch {
+      setStatusMessage("Failed to reach newsletter API.");
+    }
   };
 
   return (
