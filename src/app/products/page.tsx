@@ -191,7 +191,7 @@ export default function ProductsPage() {
 
               <div className="relative z-10 w-full aspect-square max-w-[340px] flex items-center justify-center">
                 <Image
-                  src="/images/showcase/cnc-machined-aluminum-compartment-tray-clean.png"
+                  src="/images/products/liquid-cold-plate-hero.jpg"
                   alt="Custom Machined Liquid Cold Plate"
                   width={520}
                   height={520}

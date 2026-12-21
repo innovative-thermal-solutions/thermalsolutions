@@ -51,14 +51,14 @@ const ARCHITECTURE_PRODUCTS = [
   {
     name: "FSW Cold Plates",
     desc: "Custom machined flow paths, sealed by friction stir welding.",
-    image: "/images/showcase/hypercool.webp",
+    image: "/images/products/home-page-fsw-cold-plate.jpg",
     alt: "HyperCool cold plate with exposed internal heat-transfer features",
     caption: "FSW Cold Plates · HyperCool example with internal geometry shown",
   },
   {
     name: "Copper Embedded Cold Plates",
     desc: "Copper tubing integrated into a metal base to carry coolant close to the heat source.",
-    image: "/images/showcase/copper-embedded-cold-plate.webp",
+    image: "/images/products/lfa0073-front.jpg",
     alt: "Cold plate with embedded copper tubing in a metal base",
     caption: "Copper Embedded Cold Plates · Integrated copper tube routing",
   },
