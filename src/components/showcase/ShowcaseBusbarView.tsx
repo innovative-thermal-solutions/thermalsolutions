@@ -1,5 +1,7 @@
 "use client";
 
+import { DiagramSvgBlock } from "@/components/common/DiagramSvgBlock";
+import { BUSBAR_SVG } from "@/lib/diagrams";
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -242,56 +244,7 @@ export function ShowcaseBusbarView() {
             </div>
 
             <div className="w-full relative">
-              <svg
-                viewBox="0 0 700 380"
-                className={`w-full h-auto ${isFlowPaused ? "showcase-paused" : ""}`}
-                role="img"
-                aria-label="A source sends current through the supply bus bar to a load and returns through a separate return bus bar. Dielectric insulation separates the two conductors."
-              >
-                {/* DC Source Block */}
-                <rect x="40" y="130" width="115" height="130" rx="8" fill="#ffffff" stroke="#bcc5c6" strokeWidth="2" />
-                <text x="98" y="192" textAnchor="middle" fill="#141f22" fontSize="13" fontFamily="var(--font-mono)" fontWeight="700">
-                  DC SOURCE
-                </text>
-                <text x="130" y="159" fill="#c4683c" fontSize="16" fontFamily="var(--font-mono)" fontWeight="700">
-                  +
-                </text>
-                <text x="130" y="241" fill="#00747a" fontSize="16" fontFamily="var(--font-mono)" fontWeight="700">
-                  −
-                </text>
-
-                {/* Load Block */}
-                <rect x="545" y="130" width="115" height="130" rx="8" fill="#ffffff" stroke="#bcc5c6" strokeWidth="2" />
-                <text x="603" y="192" textAnchor="middle" fill="#141f22" fontSize="13" fontFamily="var(--font-mono)" fontWeight="700">
-                  LOAD
-                </text>
-
-                {/* Supply Conductor */}
-                <rect x="210" y="140" width="280" height="28" rx="4" fill="#c4683c" />
-
-                {/* Dielectric Insulation Layer */}
-                <rect x="210" y="180" width="280" height="30" fill="#e9e0c7" stroke="#b8ae91" strokeDasharray="4 4" />
-
-                {/* Return Conductor */}
-                <rect x="210" y="222" width="280" height="28" rx="4" fill="#8f563e" />
-
-                {/* Current Interconnect Wire Traces */}
-                <path d="M155 154 H545 M545 236 H155" stroke="#d8dedf" strokeWidth="10" fill="none" />
-                <path className="showcase-flow-stroke" strokeDasharray="4 16" d="M155 154 H545 M545 236 H155" fill="none" stroke="#00747a" strokeWidth="5" />
-
-                <text x="350" y="115" textAnchor="middle" fill="#c4683c" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  SUPPLY CONDUCTOR →
-                </text>
-                <text x="350" y="199" textAnchor="middle" fill="#6d603a" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  DIELECTRIC INSULATION
-                </text>
-                <text x="350" y="282" textAnchor="middle" fill="#8f563e" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  ← RETURN CONDUCTOR
-                </text>
-                <text x="350" y="332" textAnchor="middle" fill="#5f6667" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600">
-                  TERMINALS + CONDUCTORS + INSULATION
-                </text>
-              </svg>
+              <DiagramSvgBlock svg={isFlowPaused ? BUSBAR_SVG.replace("diagram flowing", "diagram") : BUSBAR_SVG} label="Copy SVG" />
             </div>
 
             <p className="text-[11px] font-mono text-slate-500 mt-4 text-center">

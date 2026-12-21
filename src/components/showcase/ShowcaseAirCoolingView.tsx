@@ -1,5 +1,7 @@
 "use client";
 
+import { DiagramSvgBlock } from "@/components/common/DiagramSvgBlock";
+import { AIR_COOLING_SVG } from "@/lib/diagrams";
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -263,83 +265,7 @@ export function ShowcaseAirCoolingView() {
             </div>
 
             <div className="w-full relative">
-              <svg
-                viewBox="0 0 700 380"
-                className={`w-full h-auto ${isFlowPaused ? "flow-paused showcase-paused" : ""}`}
-                role="img"
-                aria-label="Air cooling: heat enters the base from a component; fins spread the heat; a fan moves cooler inlet air across fins and warmer air leaves the enclosure."
-              >
-                <defs>
-                  <linearGradient id="airTempGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00747a" />
-                    <stop offset="50%" stopColor="#3a81ab" />
-                    <stop offset="100%" stopColor="#e85d38" />
-                  </linearGradient>
-                </defs>
-
-                {/* Heat Source */}
-                <rect x="280" y="270" width="150" height="45" rx="4" fill="#e85d38" />
-                <text x="355" y="297" textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  HEAT SOURCE
-                </text>
-
-                {/* Heat Sink Base Plate */}
-                <rect x="240" y="238" width="240" height="22" rx="3" fill="#525051" />
-
-                {/* Vertical Heat Sink Fins */}
-                <g fill="#bcc5c6" stroke="#9da8a9">
-                  <rect x="250" y="100" width="12" height="138" rx="2" />
-                  <rect x="280" y="100" width="12" height="138" rx="2" />
-                  <rect x="310" y="100" width="12" height="138" rx="2" />
-                  <rect x="340" y="100" width="12" height="138" rx="2" />
-                  <rect x="370" y="100" width="12" height="138" rx="2" />
-                  <rect x="400" y="100" width="12" height="138" rx="2" />
-                  <rect x="430" y="100" width="12" height="138" rx="2" />
-                  <rect x="460" y="100" width="12" height="138" rx="2" />
-                </g>
-
-                {/* Airflow Flow Lines - Dotted stream entering from left, passing through fins, exiting warm to the right */}
-                <g fill="none" stroke="url(#airTempGrad)" strokeWidth="5" strokeLinecap="round">
-                  <path className="showcase-flow-stroke" strokeDasharray="4 16" d="M160 135 H620" />
-                  <path className="showcase-flow-stroke" strokeDasharray="4 16" d="M160 175 H620" />
-                  <path className="showcase-flow-stroke" strokeDasharray="4 16" d="M160 215 H620" />
-                </g>
-
-                {/* Fan / Blower Housing Outer Ring */}
-                <circle cx="105" cy="175" r="44" fill="#ffffff" stroke="#00747a" strokeWidth="3" />
-
-                {/* 3-Blade Aerodynamic Symmetrical Fan Impeller */}
-                <g transform="translate(105, 175)">
-                  <g className="fan-spin-active" style={{ transformOrigin: "0px 0px" }}>
-                    <g fill="#8fcad0" stroke="#00747a" strokeWidth="1">
-                      {/* Blade 1 */}
-                      <path d="M 0 0 C -12 -6, -26 -16, -22 -30 C -18 -40, 8 -40, 18 -30 C 26 -20, 12 -6, 0 0 Z" transform="rotate(60)" />
-                      {/* Blade 2 */}
-                      <path d="M 0 0 C -12 -6, -26 -16, -22 -30 C -18 -40, 8 -40, 18 -30 C 26 -20, 12 -6, 0 0 Z" transform="rotate(180)" />
-                      {/* Blade 3 */}
-                      <path d="M 0 0 C -12 -6, -26 -16, -22 -30 C -18 -40, 8 -40, 18 -30 C 26 -20, 12 -6, 0 0 Z" transform="rotate(300)" />
-                    </g>
-                    {/* Seamless Center Hub */}
-                    <circle cx="0" cy="0" r="4.5" fill="#00747a" />
-                  </g>
-                </g>
-
-                <text x="105" y="246" textAnchor="middle" fill="#141f22" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  FAN / BLOWER
-                </text>
-                <text x="355" y="76" textAnchor="middle" fill="#141f22" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  HEAT SINK FINS
-                </text>
-                <text x="179" y="116" fill="#00747a" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  COOLER AIR →
-                </text>
-                <text x="500" y="116" fill="#e85d38" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  WARMER AIR →
-                </text>
-                <text x="355" y="345" textAnchor="middle" fill="#5f6667" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600">
-                  HEAT FLOWS FROM COMPONENT TO BASE TO FINS
-                </text>
-              </svg>
+              <DiagramSvgBlock svg={isFlowPaused ? AIR_COOLING_SVG.replace("diagram flowing", "diagram") : AIR_COOLING_SVG} label="Copy SVG" />
             </div>
 
             <p className="text-[11px] font-mono text-slate-500 mt-4 text-center">

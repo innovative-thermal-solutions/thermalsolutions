@@ -1,5 +1,7 @@
 "use client";
 
+import { DiagramSvgBlock } from "@/components/common/DiagramSvgBlock";
+import { LIQUID_COOLING_SVG } from "@/lib/diagrams";
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -249,84 +251,7 @@ export function ShowcaseLiquidCoolingView() {
             </div>
 
             <div className="w-full relative">
-              <svg
-                viewBox="0 0 700 380"
-                className={`w-full h-auto ${isFlowPaused ? "showcase-paused" : ""}`}
-                role="img"
-                aria-label="Cooling loop: pump sends cooled fluid into the cold plate, warmed fluid goes to a heat exchanger, and cooled fluid returns to the pump."
-              >
-                <defs>
-                  <linearGradient id="liquidTempGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00747a" />
-                    <stop offset="100%" stopColor="#e85d38" />
-                  </linearGradient>
-                </defs>
-
-                {/* Base Pipe Outline */}
-                <path
-                  d="M110 260 V160 H275 M425 160 H585 V260 H110"
-                  fill="none"
-                  stroke="#d8dedf"
-                  strokeWidth="12"
-                  strokeLinejoin="round"
-                />
-
-                {/* Flow Animation Overlay */}
-                <path
-                  d="M110 260 V160 H275 M425 160 H585 V260 H110"
-                  fill="none"
-                  stroke="#00747a"
-                  strokeWidth="5"
-                  strokeDasharray="4 16"
-                  className="showcase-flow-stroke"
-                />
-
-                {/* Cold Plate Body */}
-                <rect x="260" y="105" width="180" height="115" rx="12" fill="#e6eef0" stroke="#bcc5c6" strokeWidth="1.5" />
-
-                {/* Internal Flow Channel */}
-                <path
-                  d="M275 160 H300 V130 H325 V190 H350 V130 H375 V190 H400 V160 H425"
-                  fill="none"
-                  stroke="url(#liquidTempGrad)"
-                  strokeWidth="10"
-                  strokeLinejoin="round"
-                />
-
-                {/* Heat Source */}
-                <rect x="300" y="48" width="100" height="43" rx="4" fill="#e85d38" />
-                <text x="350" y="74" textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  HEAT SOURCE
-                </text>
-
-                {/* Heat Conduction Rays */}
-                <path d="M320 94 v20 m30 -20 v20 m30 -20 v20" stroke="#e85d38" strokeWidth="3" />
-
-                {/* Pump */}
-                <circle cx="110" cy="260" r="32" fill="#ffffff" stroke="#00747a" strokeWidth="3.5" />
-                <path d="M100 245 L125 260 L100 275 Z" fill="#00747a" />
-                <text x="110" y="318" textAnchor="middle" fill="#141f22" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  PUMP
-                </text>
-
-                {/* Heat Exchanger */}
-                <rect x="530" y="225" width="110" height="70" rx="8" fill="#ffffff" stroke="#bcc5c6" strokeWidth="2" />
-                <path d="M548 238 v43 m18 -43 v43 m18 -43 v43 m18 -43 v43" stroke="#00747a" strokeWidth="2" strokeDasharray="3 3" />
-                <text x="585" y="318" textAnchor="middle" fill="#141f22" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  HEAT EXCHANGER
-                </text>
-
-                <text x="350" y="244" textAnchor="middle" fill="#141f22" fontSize="12" fontFamily="var(--font-serif)" fontWeight="600">
-                  COLD PLATE
-                </text>
-
-                <text x="175" y="137" fill="#00747a" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  COOLER IN →
-                </text>
-                <text x="455" y="137" fill="#e85d38" fontSize="11" fontFamily="var(--font-mono)" fontWeight="700">
-                  WARMER OUT →
-                </text>
-              </svg>
+              <DiagramSvgBlock svg={isFlowPaused ? LIQUID_COOLING_SVG.replace("diagram flowing", "diagram") : LIQUID_COOLING_SVG} label="Copy SVG" />
             </div>
 
             <p className="text-[11px] font-mono text-slate-500 mt-4 text-center">
