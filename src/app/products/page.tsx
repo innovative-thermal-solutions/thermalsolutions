@@ -46,9 +46,9 @@ const productCategories = [
       "Integral manifolds and O-ring face seal porting",
     ],
     galleryItems: [
-      { name: "FSW Micro-Channel", img: "/images/products/custom-machined-cold-plate.png" },
-      { name: "Pressed Tube Plate", img: "/images/products/pressed-tube-cold-plate.png" },
-      { name: "Copper Embedded", img: "/images/products/copper-embedded-liquid-cold-plate.png" },
+      { name: "Liquid Cold Plate 1", img: "/images/products/lcp-footer-1.webp" },
+      { name: "Liquid Cold Plate 2", img: "/images/products/lcp-footer-2.webp" },
+      { name: "Liquid Cold Plate 3", img: "/images/products/lcp-footer-3.jpg" },
     ],
   },
   {
@@ -102,9 +102,8 @@ const productCategories = [
       "Full Hi-Pot and partial discharge testing in-house",
     ],
     galleryItems: [
-      { name: "Multi-Layer Busbars", img: "/images/products/busbar/busbar.png" },
-      { name: "Power Terminal Detail", img: "/images/products/busbar/busbar-detail.png" },
-      { name: "Turnkey Power Module", img: "/images/products/busbar-assembly.png" },
+      { name: "Bus Bar 1", img: "/images/products/busbar-footer-1.jpg" },
+      { name: "Bus Bar 2", img: "/images/products/busbar-footer-2.jpg" },
     ],
   },
 ];
