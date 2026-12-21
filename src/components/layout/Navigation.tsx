@@ -230,14 +230,14 @@ export function Navigation() {
               </AnimatePresence>
             </div>
 
-            {/* Portfolio Link */}
+            {/* Product Gallery Link */}
             <Link
               href="/portfolio"
               className={`text-[15px] font-semibold transition-colors relative py-1 ${
                 pathname.startsWith("/portfolio") ? "text-white" : "text-white/90 hover:text-white"
               }`}
             >
-              Portfolio
+              Product Gallery
               {pathname.startsWith("/portfolio") && (
                 <motion.div
                   layoutId="activeNavIndicator"

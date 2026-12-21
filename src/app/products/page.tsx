@@ -44,7 +44,6 @@ const productCategories = [
       "Friction stir welded (FSW) leak-tight channel geometries",
       "Custom pressed-in copper or stainless steel tube passages",
       "Integral manifolds and O-ring face seal porting",
-      "Hydrostatically pressure tested to 100+ PSI",
     ],
     galleryItems: [
       { name: "FSW Micro-Channel", img: "/images/products/custom-machined-cold-plate.png" },
@@ -72,7 +71,7 @@ const productCategories = [
       "High aspect-ratio bonded fin assemblies for high airflow",
       "Skived fin architectures without thermal interface resistance",
       "Embedded heat pipe vapor chambers for rapid heat spreading",
-      "Precision CNC fly-cut mounting surfaces (flatness within 0.05mm)",
+      "Precision CNC fly-cut mounting surfaces",
     ],
     galleryItems: [
       { name: "Bonded Fin Sinks", img: "/images/products/bonded-heat-sink.png" },
@@ -173,21 +172,6 @@ export default function ProductsPage() {
                 <span>Browse Technologies ↓</span>
               </a>
             </div>
-
-            <div className="pt-8 mt-10 border-t border-[#d8dedf] grid grid-cols-3 gap-6 text-left">
-              <div>
-                <strong className="block text-2xl sm:text-3xl font-serif font-bold text-[#141f22]">100%</strong>
-                <span className="text-[11px] font-mono tracking-wider text-slate-500 uppercase">Custom Geometries</span>
-              </div>
-              <div>
-                <strong className="block text-2xl sm:text-3xl font-serif font-bold text-[#141f22]">&lt;0.05mm</strong>
-                <span className="text-[11px] font-mono tracking-wider text-slate-500 uppercase">Surface Flatness</span>
-              </div>
-              <div>
-                <strong className="block text-2xl sm:text-3xl font-serif font-bold text-[#141f22]">100+ PSI</strong>
-                <span className="text-[11px] font-mono tracking-wider text-slate-500 uppercase">Pressure Tested</span>
-              </div>
-            </div>
           </div>
 
           {/* Hero Right Visual Preview Card */}
@@ -254,7 +238,7 @@ export default function ProductsPage() {
             </div>
             <div>
               <h4 className="text-sm font-bold text-white font-['Space_Grotesk']">Rigorous Verification</h4>
-              <p className="text-xs text-slate-400 mt-0.5">100% pressure, flow rate, and coordinate-measuring validation.</p>
+              <p className="text-xs text-slate-400 mt-0.5">Coordinate-measuring validation.</p>
             </div>
           </div>
         </div>

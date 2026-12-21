@@ -98,12 +98,12 @@ export function Footer() {
           <div>
             <h4 className="text-xs uppercase font-mono tracking-[0.18em] text-white mb-5 font-bold flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-200" />
-              Products &amp; Portfolio
+              Products &amp; Product Gallery
             </h4>
             <ul className="space-y-3 flex flex-col text-sm text-teal-100">
               <li>
                 <Link href="/portfolio" className="text-white font-bold hover:text-teal-200 transition-colors flex items-center gap-1.5">
-                  <span>Product Portfolio</span>
+                  <span>Product Gallery</span>
                   <span className="text-[10px] font-mono px-1.5 py-0.2 bg-white text-[#01747A] font-bold rounded">New</span>
                 </Link>
               </li>

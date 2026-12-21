@@ -40,7 +40,7 @@ export function ReferenceFacilitySection() {
             <span className="text-teal-200">Equipped to deliver.</span>
           </h2>
           <p className="text-teal-50 text-sm sm:text-base leading-relaxed mb-8 max-w-xl font-normal">
-            Founded in 2020, Innovative Thermal Solutions brings engineering and manufacturing together under one roof. We work alongside your team to solve cooling challenges, from a single prototype to production.
+            Founded in 2020, Innovative Thermal Solutions brings engineering and manufacturing together under one roof. Currently 6,000 sq ft, moving to a new 37,000 sq ft facility in Q1 2027. We operate 4 CNC machines in-house (expanding to 12 CNC machines in Q1 2027) and 2 FSW machines in-house (adding 4 more in Q1 2027, 6 total).
           </p>
 
           {/* Three Key Metrics */}
@@ -49,7 +49,9 @@ export function ReferenceFacilitySection() {
               <span className="text-3xl sm:text-4xl font-mono font-bold text-white block">
                 6,000
               </span>
-              <span className="text-xs text-teal-100 font-sans block mt-1">sq ft facility</span>
+              <span className="text-xs text-teal-100 font-sans block mt-1">
+                sq ft now · moving to a new 37,000 sq ft facility in Q1 2027
+              </span>
             </div>
             <div>
               <span className="text-3xl sm:text-4xl font-mono font-bold text-white block">

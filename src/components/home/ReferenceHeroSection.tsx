@@ -1,27 +1,68 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, RotateCw, Check } from "lucide-react";
+import { ArrowRight, RotateCw, Check, Pause, Play } from "lucide-react";
 import { CMSHomePageContent } from "@/lib/cms/types";
 
 interface Props {
   content?: CMSHomePageContent["hero"];
 }
 
+const HERO_VIDEO_TITLES = [
+  "01 / FRICTION STIR WELDING",
+  "02 / SKIVING",
+  "03 / 5-AXIS MACHINING",
+  "04 / PRECISION MACHINING",
+  "05 / METAL JOINING",
+];
+
 export function ReferenceHeroSection({ content }: Props) {
   const [liquidHero, setLiquidHero] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeTitleIndex, setActiveTitleIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const heroData = content || {
     badge: "THERMAL ENGINEERING. WITHOUT LIMITS.",
-    titleLine1: "THERMAL MANAGEMENT",
+    titleLine1: "INNOVATIVE THERMAL",
     titleLine2: "SOLUTIONS",
     subtitle: "From Thermal Design to Manufacturing",
     primaryCtaText: "Explore our solutions",
     primaryCtaHref: "#solutions",
     secondaryCtaText: "Talk to an engineer",
     videoUrl: "/videos/hero-sequence-loop.mp4",
+  };
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const onTimeUpdate = () => {
+      if (!vid.duration || Number.isNaN(vid.duration)) return;
+      const pct = vid.currentTime / vid.duration;
+      const seg = Math.min(
+        HERO_VIDEO_TITLES.length - 1,
+        Math.floor(pct * HERO_VIDEO_TITLES.length)
+      );
+      setActiveTitleIndex(seg);
+      setProgress((pct * HERO_VIDEO_TITLES.length - seg) * 100);
+    };
+    vid.addEventListener("timeupdate", onTimeUpdate);
+    return () => vid.removeEventListener("timeupdate", onTimeUpdate);
+  }, []);
+
+  const togglePause = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setIsPaused(false);
+    } else {
+      vid.pause();
+      setIsPaused(true);
+    }
   };
 
   const openInquiry = (cooling?: string) => {
@@ -37,6 +78,7 @@ export function ReferenceHeroSection({ content }: Props) {
       {/* Background Video Layer - Perfectly Sequenced Seamless Video Loop */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
@@ -49,6 +91,30 @@ export function ReferenceHeroSection({ content }: Props) {
         {/* Soft gradient overlay for text readability without washing out the video */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0f1719]/85 via-[#0f1719]/45 to-transparent z-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f1719] via-transparent to-[#0f1719]/40 z-10" />
+      </div>
+
+      {/* Top-Right Pause Button (never overlaps lower-right title) */}
+      <button
+        type="button"
+        onClick={togglePause}
+        aria-label={isPaused ? "Play background video" : "Pause background video"}
+        className="absolute top-24 sm:top-28 right-6 sm:right-8 lg:right-12 z-30 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0f1719]/70 hover:bg-[#0f1719]/90 border border-white/20 text-[11px] font-mono uppercase tracking-wider text-white backdrop-blur-sm transition-colors cursor-pointer"
+      >
+        {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+        <span className="hidden sm:inline">{isPaused ? "Play" : "Pause"}</span>
+      </button>
+
+      {/* Lower-Right Video Sequence Title + Thin Progress Bar (moves above stats row on mobile) */}
+      <div className="relative sm:absolute sm:bottom-28 lg:bottom-32 right-0 sm:right-8 lg:right-12 px-6 sm:px-0 pb-4 sm:pb-0 z-20 flex flex-col items-end text-right pointer-events-none">
+        <span className="text-[10px] sm:text-xs font-mono tracking-[0.18em] text-white/90 font-semibold uppercase mb-1.5 drop-shadow">
+          {HERO_VIDEO_TITLES[activeTitleIndex]}
+        </span>
+        <div className="w-36 sm:w-48 h-[2px] bg-white/25 overflow-hidden rounded-full">
+          <div
+            className="h-full bg-[#00747a] transition-all duration-150"
+            style={{ width: `${Math.max(4, Math.min(100, progress))}%` }}
+          />
+        </div>
       </div>
 
       {/* Blueprint Grid with Ambient Radial Glow */}

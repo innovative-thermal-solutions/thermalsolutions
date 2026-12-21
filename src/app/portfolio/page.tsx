@@ -86,7 +86,7 @@ export default function PortfolioPage() {
 
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-serif font-medium tracking-tight text-[#141f22] leading-[0.98] sm:leading-[0.95] mb-6">
               Product.<br />
-              <span className="text-[#00747a]">Portfolio.</span>
+              <span className="text-[#00747a]">Gallery.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-lg mb-8 font-normal">
