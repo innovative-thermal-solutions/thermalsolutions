@@ -133,7 +133,9 @@ export function ReferenceSolutionsSection() {
                       alt={p.name}
                       width={240}
                       height={160}
-                      className="object-contain max-h-36 group-hover:scale-105 transition-transform"
+                      className={`object-contain max-h-36 mix-blend-multiply group-hover:scale-105 transition-transform ${
+                        p.image.includes("home-page-fsw-cold-plate") ? "-rotate-90 scale-125 group-hover:scale-[1.3]" : ""
+                      }`}
                     />
                   </button>
 
