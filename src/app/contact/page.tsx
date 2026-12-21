@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -51,16 +52,21 @@ export default function ContactPage() {
     message: "",
   });
 
+  const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [sliderValue, setSliderValue] = useState(0);
+  const isHumanVerified = sliderValue >= 95;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isHumanVerified) return;
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
+      router.push("/thank-you");
     }, 700);
   };
 
@@ -303,6 +309,31 @@ export default function ContactPage() {
                   .
                 </p>
 
+                {/* Anti-Spam Verification Slider */}
+                <div className="p-4 rounded-lg border border-slate-200 bg-slate-50">
+                  <div className="flex items-center justify-between mb-2">
+                    <label
+                      htmlFor="contact-spam-slider"
+                      className="text-xs font-mono uppercase tracking-wider font-bold text-slate-700"
+                    >
+                      {isHumanVerified ? "Verified — Ready to submit" : "Slide right to verify you are human"}
+                    </label>
+                    <span className={`text-[11px] font-mono font-bold ${isHumanVerified ? "text-emerald-600" : "text-slate-400"}`}>
+                      {isHumanVerified ? "✓ Verified" : `${sliderValue}%`}
+                    </span>
+                  </div>
+                  <input
+                    id="contact-spam-slider"
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={sliderValue}
+                    onChange={(e) => setSliderValue(Number(e.target.value))}
+                    className="w-full accent-[#00747a] cursor-pointer"
+                    aria-label="Slide right to verify you are human"
+                  />
+                </div>
+
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex flex-col gap-1 text-xs font-mono text-slate-500">
                     <div className="flex items-center gap-2">
@@ -323,8 +354,8 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    disabled={loading}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#00747a] hover:bg-[#005d62] text-white font-mono text-xs font-bold uppercase tracking-wider rounded-lg shadow-md transition-all disabled:opacity-50 cursor-pointer"
+                    disabled={loading || !isHumanVerified}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#00747a] hover:bg-[#005d62] text-white font-mono text-xs font-bold uppercase tracking-wider rounded-lg shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <span>{loading ? "Submitting..." : "Submit Inquiry"}</span>
                     <Send className="w-3.5 h-3.5" />

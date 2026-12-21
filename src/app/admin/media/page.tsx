@@ -83,13 +83,16 @@ export default function AdminMediaPage() {
           <span>{uploading ? 'Uploading...' : 'Upload Asset'}</span>
           <input
             type="file"
-            accept="image/*,application/pdf"
+            accept="image/webp,image/*,application/pdf"
             className="hidden"
             onChange={handleFileUpload}
             disabled={uploading}
           />
         </label>
       </div>
+      <p className="text-xs text-neutral-400 -mt-4 mb-6">
+        Preferred format: <strong className="text-teal-300">WebP (.webp)</strong> for fastest loading and crisp image quality. PNG, JPG, and PDF are also accepted.
+      </p>
 
       {/* Grid */}
       {loading ? (

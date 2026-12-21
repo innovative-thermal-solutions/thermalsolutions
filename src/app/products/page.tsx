@@ -327,16 +327,6 @@ export default function ProductsPage() {
                     {cat.description}
                   </p>
 
-                  {/* Spec Sheet Table */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-[#f8faf9] rounded-xl border border-slate-200 text-xs font-mono">
-                    {cat.specs.map((spec) => (
-                      <div key={spec.label}>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">{spec.label}</span>
-                        <strong className="text-slate-800 block mt-0.5">{spec.value}</strong>
-                      </div>
-                    ))}
-                  </div>
-
                   {/* Bullet Highlights */}
                   <ul className="space-y-2.5 pt-2">
                     {cat.highlights.map((h, i) => (
@@ -347,29 +337,28 @@ export default function ProductsPage() {
                     ))}
                   </ul>
 
-                  {/* Sub-gallery mini pills */}
+                  {/* Sub-gallery mini thumbnails */}
                   <div className="pt-2">
-                    <span className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">
-                      Popular Implementations:
-                    </span>
                     <div className="grid grid-cols-3 gap-3">
                       {cat.galleryItems.map((item) => (
-                        <div
+                        <a
                           key={item.name}
-                          className="bg-[#f8faf9] border border-slate-200 rounded-lg p-2.5 flex flex-col items-center text-center group/item hover:border-[#00747a] transition-colors"
+                          href={item.img}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Enlarge photo"
+                          title="Click to enlarge"
+                          className="bg-[#f8faf9] border border-slate-200 rounded-lg p-2.5 flex items-center justify-center group/item hover:border-[#00747a] transition-colors cursor-zoom-in"
                         >
-                          <div className="relative w-full aspect-square max-h-16 mb-1.5 flex items-center justify-center">
+                          <div className="relative w-full aspect-square max-h-20 flex items-center justify-center">
                             <Image
                               src={item.img}
-                              alt={item.name}
+                              alt=""
                               fill
-                              className="object-contain p-1"
+                              className="object-contain p-1 group-hover/item:scale-105 transition-transform"
                             />
                           </div>
-                          <span className="text-[10px] font-mono text-slate-700 font-semibold leading-tight line-clamp-1">
-                            {item.name}
-                          </span>
-                        </div>
+                        </a>
                       ))}
                     </div>
                   </div>
