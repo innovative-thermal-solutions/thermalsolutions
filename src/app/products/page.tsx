@@ -195,7 +195,7 @@ export default function ProductsPage() {
                   width={520}
                   height={520}
                   priority
-                  className="w-full h-full object-contain drop-shadow-[0_20px_25px_rgba(20,31,34,0.18)] transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_20px_25px_rgba(20,31,34,0.18)] transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
 
