@@ -354,7 +354,7 @@ export default function ProductsPage() {
                               src={item.img}
                               alt=""
                               fill
-                              className="object-contain p-1 group-hover/item:scale-105 transition-transform"
+                              className="object-contain p-1 mix-blend-multiply group-hover/item:scale-105 transition-transform"
                             />
                           </div>
                         </a>
