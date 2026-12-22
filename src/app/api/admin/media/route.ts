@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { MediaAsset } from "@/lib/cms/types";
-import { getCMSMediaAssets, saveCMSMediaAssets } from "@/lib/cms/store";
+import { readCMSData, writeCMSData } from "@/lib/cms/store";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const assets = getCMSMediaAssets();
+  const assets = (await readCMSData<MediaAsset[]>("media_assets.json")) || [];
   return NextResponse.json({ success: true, assets });
 }
 
@@ -22,36 +24,42 @@ export async function POST(req: NextRequest) {
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
+    const mimeType = file.type || "application/octet-stream";
 
-    // Sanitize filename and create unique name
     const timestamp = Date.now();
     const sanitizedName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
     const uniqueFilename = `${timestamp}_${sanitizedName}`;
 
-    // Write to public/uploads directory
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(uploadsDir)) {
-      fs.mkdirSync(uploadsDir, { recursive: true });
-    }
+    // Default to a serverless-safe data URL so uploads work on Vercel's read-only filesystem
+    let url = `data:${mimeType};base64,${buffer.toString("base64")}`;
 
-    const filePath = path.join(uploadsDir, uniqueFilename);
-    fs.writeFileSync(filePath, buffer);
+    // On writable local filesystems, also persist under public/uploads
+    try {
+      const uploadsDir = path.join(process.cwd(), "public", "uploads");
+      if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
+      }
+      fs.writeFileSync(path.join(uploadsDir, uniqueFilename), buffer);
+      url = `/uploads/${uniqueFilename}`;
+    } catch {
+      // Expected on Vercel read-only filesystem; keep base64 data URL stored in Supabase
+    }
 
     const asset: MediaAsset = {
       id: `media_${timestamp}`,
       filename: uniqueFilename,
       originalName: file.name,
-      url: `/uploads/${uniqueFilename}`,
+      url,
       size: file.size,
-      mimeType: file.type || "application/octet-stream",
+      mimeType,
       category,
       altText: altText || file.name,
       uploadedAt: new Date().toISOString(),
     };
 
-    const assets = getCMSMediaAssets();
-    assets.unshift(asset);
-    saveCMSMediaAssets(assets);
+    const existing = (await readCMSData<MediaAsset[]>("media_assets.json")) || [];
+    const assets = [asset, ...existing];
+    await writeCMSData("media_assets.json", assets);
 
     return NextResponse.json({ success: true, asset });
   } catch (err: any) {
@@ -59,4 +67,3 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
 }
-
