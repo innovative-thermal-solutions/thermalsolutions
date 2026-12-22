@@ -20,21 +20,47 @@ export interface SolutionProduct {
 
 export const REFERENCE_PRODUCTS: SolutionProduct[] = [
   {
-    id: "extruded",
-    name: "Extruded heat sinks",
-    family: "air",
-    image: "/assets/air-family.webp",
-    tag: "AIR COOLED / EXTRUDED",
-    short: "A practical foundation for everyday thermal challenges.",
-    description: "Aluminum extrusion provides a cost-conscious starting point for air-cooled thermal designs. ITS develops the geometry, mounting features and finishing around the requirements of your assembly.",
+    id: "hypercool",
+    name: "FSW Cold Plates",
+    family: "liquid",
+    image: "/images/products/home-page-fsw-cold-plate.jpg",
+    tag: "LIQUID COOLED / FSW",
+    short: "Custom flow paths. Precision thermal management.",
+    description: "FSW cold plates use machined internal flow paths tailored to the heat source layout. Thermal and hydraulic modeling support the design, with friction stir welding available for leak-tight construction.",
     material: "Aluminum",
-    construction: "Extruded profile with CNC finishing",
-    application: "Power electronics and industrial equipment",
-    considerations: "Airflow, fin geometry, mounting envelope and cost"
+    construction: "Machined channels and friction stir welding",
+    application: "Power electronics and converters",
+    considerations: "Heat distribution, flow rate and pressure drop"
+  },
+  {
+    id: "copper",
+    name: "Brazed Cold Plates",
+    family: "liquid",
+    image: "/assets/copper-brazed.webp",
+    tag: "LIQUID COOLED / BRAZED",
+    short: "Copper construction for demanding thermal designs.",
+    description: "Copper vacuum-brazed cold plates are part of the ITS thermal solution portfolio. The appropriate construction is selected around the component layout, material requirements and system operating conditions.",
+    material: "Copper",
+    construction: "Vacuum-brazed cold plate assembly",
+    application: "High-performance electronic systems",
+    considerations: "Thermal load, fluid compatibility and assembly requirements"
+  },
+  {
+    id: "tube",
+    name: "Copper Embedded Cold Plate",
+    family: "liquid",
+    image: "/images/products/lfa0073-front.jpg",
+    tag: "LIQUID COOLED / EMBEDDED TUBE",
+    short: "An economical route to liquid cooling.",
+    description: "Continuous copper cooling tubes are mechanically pressed or epoxied into precision-milled aluminum base plates, ensuring direct copper-to-component thermal contact without internal joint risks.",
+    material: "Copper tubing embedded in 6061-T6 Aluminum plate",
+    construction: "Seamless continuous copper tube pressed into CNC channel",
+    application: "IGBT modules, power supplies, RF transmitters and laser systems",
+    considerations: "Tube outer diameter, bend radius, surface flatness and fluid compatibility"
   },
   {
     id: "skived",
-    name: "Skived fin heat sinks",
+    name: "Skived Fin Heat Sinks",
     family: "air",
     image: "/assets/skived.webp",
     tag: "AIR COOLED / HIGH FIN DENSITY",
@@ -44,32 +70,6 @@ export const REFERENCE_PRODUCTS: SolutionProduct[] = [
     construction: "Fins formed from the base material",
     application: "Compact power electronic assemblies",
     considerations: "Fin spacing, pressure drop and thermal load"
-  },
-  {
-    id: "heatpipe",
-    name: "Embedded heat pipes",
-    family: "air",
-    image: "/assets/heat-pipe.webp",
-    tag: "AIR COOLED / HEAT SPREADING",
-    short: "Move heat away from concentrated hot spots.",
-    description: "Heat pipes integrated into a heat sink help spread heat across the base. ITS uses this approach when concentrated heat sources make conventional heat sinks difficult to optimize.",
-    material: "Aluminum heat sink with copper heat pipes",
-    construction: "Heat pipes integrated into the heat sink",
-    application: "RF amplifiers and concentrated heat sources",
-    considerations: "Heat source placement, orientation and integration"
-  },
-  {
-    id: "forged",
-    name: "Fabricated & forged",
-    family: "air",
-    image: "/assets/forged.webp",
-    tag: "AIR COOLED / CUSTOM GEOMETRY",
-    short: "More design possibilities for your application.",
-    description: "Fabricated air-cooled designs and cold-forged heat sinks provide additional options for fin geometry and assembly. ITS selects the process to fit the thermal and manufacturing requirements.",
-    material: "Aluminum or copper, project dependent",
-    construction: "Fabricated or cold-forged geometry",
-    application: "Custom electronic cooling assemblies",
-    considerations: "Fin geometry, production quantity and manufacturing process"
   },
   {
     id: "bonded-fin",
@@ -85,30 +85,43 @@ export const REFERENCE_PRODUCTS: SolutionProduct[] = [
     considerations: "Fin height-to-gap ratio, base plate thickness, and thermal interface resistance"
   },
   {
-    id: "hypercool",
-    name: "FSW Cold Plates",
-    family: "liquid",
-    image: "/images/products/home-page-fsw-cold-plate.jpg",
-    tag: "LIQUID COOLED / FSW",
-    short: "Custom flow paths. Precision thermal management.",
-    description: "FSW cold plates use machined internal flow paths tailored to the heat source layout. Thermal and hydraulic modeling support the design, with friction stir welding available for leak-tight construction.",
-    material: "Aluminum",
-    construction: "Machined channels and friction stir welding",
-    application: "Power electronics and converters",
-    considerations: "Heat distribution, flow rate and pressure drop"
+    id: "heatpipe",
+    name: "Embedded Heat Pipes",
+    family: "air",
+    image: "/assets/heat-pipe.webp",
+    tag: "AIR COOLED / HEAT SPREADING",
+    short: "Move heat away from concentrated hot spots.",
+    description: "Heat pipes integrated into a heat sink help spread heat across the base. ITS uses this approach when concentrated heat sources make conventional heat sinks difficult to optimize.",
+    material: "Aluminum heat sink with copper heat pipes",
+    construction: "Heat pipes integrated into the heat sink",
+    application: "RF amplifiers and concentrated heat sources",
+    considerations: "Heat source placement, orientation and integration"
   },
   {
-    id: "tube",
-    name: "Copper Embedded Cold Plate",
-    family: "liquid",
-    image: "/images/products/lfa0073-front.jpg",
-    tag: "LIQUID COOLED / EMBEDDED TUBE",
-    short: "An economical route to liquid cooling.",
-    description: "Continuous copper cooling tubes are mechanically pressed or epoxied into precision-milled aluminum base plates, ensuring direct copper-to-component thermal contact without internal joint risks.",
-    material: "Copper tubing embedded in 6061-T6 Aluminum plate",
-    construction: "Seamless continuous copper tube pressed into CNC channel",
-    application: "IGBT modules, power supplies, RF transmitters and laser systems",
-    considerations: "Tube outer diameter, bend radius, surface flatness and fluid compatibility"
+    id: "extruded",
+    name: "Extruded Heat Sinks",
+    family: "air",
+    image: "/assets/air-family.webp",
+    tag: "AIR COOLED / EXTRUDED",
+    short: "A practical foundation for everyday thermal challenges.",
+    description: "Aluminum extrusion provides a cost-conscious starting point for air-cooled thermal designs. ITS develops the geometry, mounting features and finishing around the requirements of your assembly.",
+    material: "Aluminum",
+    construction: "Extruded profile with CNC finishing",
+    application: "Power electronics and industrial equipment",
+    considerations: "Airflow, fin geometry, mounting envelope and cost"
+  },
+  {
+    id: "forged",
+    name: "Fabricated & Forged",
+    family: "air",
+    image: "/assets/forged.webp",
+    tag: "AIR COOLED / CUSTOM GEOMETRY",
+    short: "More design possibilities for your application.",
+    description: "Fabricated air-cooled designs and cold-forged heat sinks provide additional options for fin geometry and assembly. ITS selects the process to fit the thermal and manufacturing requirements.",
+    material: "Aluminum or copper, project dependent",
+    construction: "Fabricated or cold-forged geometry",
+    application: "Custom electronic cooling assemblies",
+    considerations: "Fin geometry, production quantity and manufacturing process"
   },
   {
     id: "laminated-busbar",
@@ -135,19 +148,6 @@ export const REFERENCE_PRODUCTS: SolutionProduct[] = [
     construction: "CNC-machined, bent, and surface-treated solid conductor",
     application: "Switchgear, industrial power distribution, EV charging infrastructure, and transformer connections",
     considerations: "Ampacity rating, joint contact resistance, plating specification, and structural rigidity"
-  },
-  {
-    id: "copper",
-    name: "Brazed Cold Plates",
-    family: "liquid",
-    image: "/assets/copper-brazed.webp",
-    tag: "LIQUID COOLED / BRAZED",
-    short: "Copper construction for demanding thermal designs.",
-    description: "Copper vacuum-brazed cold plates are part of the ITS thermal solution portfolio. The appropriate construction is selected around the component layout, material requirements and system operating conditions.",
-    material: "Copper",
-    construction: "Vacuum-brazed cold plate assembly",
-    application: "High-performance electronic systems",
-    considerations: "Thermal load, fluid compatibility and assembly requirements"
   }
 ];
 
