@@ -1,41 +1,39 @@
 [
   {
-    "id": "thermal-simulation",
-    "num": "01",
-    "category": "Engineering",
-    "title": "Thermal Simulation",
-    "subtitle": "Understand all the thermal challenge before committing to hardware.",
-    "description": "In-house thermal analysis supports evaluation of heat transfer, temperature distribution, coolant strategy and system behaviour throughout development.",
+    "id": "north-american-manufacturing",
+    "num": "08",
+    "category": "Location",
+    "title": "North American Manufacturing",
+    "subtitle": "Engineered here. Manufactured here. Guelph, Ontario.",
+    "description": "Currently 6,000 sq ft, moving to a new 37,000 sq ft facility in Q1 2027. Vertically integrated engineering, machining, joining, and quality under one roof.",
     "tags": [
-      "Heat-transfer evaluation",
-      "Flow-path development",
-      "Design comparison"
+      "Engineering proximity",
+      "Manufacturing visibility",
+      "Supply-chain responsiveness"
     ],
-    "image": "/images/capabilities/thermal-simulation.webp",
-    "alt": "Thermal simulation mesh and CFD velocity distribution",
-    "theme": "dark",
+    "image": "/images/capabilities/guelph-manufacturing.webp",
+    "alt": "Guelph Ontario manufacturing facility exterior and production line",
+    "theme": "light",
     "order": 1,
     "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "01"
   },
   {
-    "id": "in-house-design",
-    "num": "02",
-    "category": "Engineering",
-    "title": "In-House Design",
-    "subtitle": "Design that understands how it will be built.",
-    "description": "Engineering and design are connected directly with manufacturing so thermal performance, geometry, manufacturability and assembly can be considered together.",
-    "tags": [
-      "Thermal architecture",
-      "Mechanical design",
-      "Design for manufacturing"
+    "id": "our-equipment",
+    "number": "02",
+    "title": "Our Equipment",
+    "subtitle": "Expanding in-house CNC & FSW capacity",
+    "description": "4 CNC machines in-house, expanding to 12 CNC machines in Q1 2027. 2 FSW machines in-house, adding 4 more in Q1 2027 (6 total).",
+    "highlights": [
+      "4 CNC machines in-house, expanding to 12 CNC machines in Q1 2027",
+      "2 FSW machines in-house, adding 4 more in Q1 2027 (6 total)",
+      "Dedicated in-house inspection and quality lab"
     ],
-    "image": "/images/capabilities/in-house-design.webp",
-    "alt": "In-house CAD engineering and thermal design workstation",
-    "theme": "light",
+    "image": "/assets/workshop.webp",
     "order": 2,
     "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
+    "updatedAt": "2026-12-22T00:00:00Z"
   },
   {
     "id": "friction-stir-welding",
@@ -54,26 +52,8 @@
     "theme": "dark",
     "order": 3,
     "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
-  },
-  {
-    "id": "five-axis-cnc",
-    "num": "04",
-    "category": "Manufacturing",
-    "title": "5-Axis CNC Milling",
-    "subtitle": "Complex geometry. Controlled precision.",
-    "description": "In-house machining supports complex aluminium components and thermal-management hardware from prototype development through production.",
-    "tags": [
-      "Complex machining",
-      "Cooling channels",
-      "Prototype to production"
-    ],
-    "image": "/images/capabilities/five-axis.webp",
-    "alt": "5-Axis CNC milling machine fabricating cooling fluid channels",
-    "theme": "light",
-    "order": 4,
-    "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "03"
   },
   {
     "id": "embedded-heat-sink",
@@ -90,28 +70,30 @@
     "image": "/images/capabilities/hydraulic-press.webp",
     "alt": "Hydraulic press integrating heat pipes into heat sink base",
     "theme": "dark",
-    "order": 5,
+    "order": 4,
     "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "04"
   },
   {
-    "id": "quality-team",
-    "num": "06",
-    "category": "Quality",
-    "title": "In-House Quality Team",
-    "subtitle": "Quality is part of the process.",
-    "description": "A dedicated in-house quality team supports inspection and verification throughout manufacturing against defined engineering and customer requirements.",
+    "id": "five-axis-cnc",
+    "num": "04",
+    "category": "Manufacturing",
+    "title": "5-Axis CNC Milling",
+    "subtitle": "Complex geometry. Controlled precision.",
+    "description": "In-house machining supports complex aluminium components and thermal-management hardware from prototype development through production.",
     "tags": [
-      "Inspection",
-      "Verification",
-      "Traceability"
+      "Complex machining",
+      "Cooling channels",
+      "Prototype to production"
     ],
-    "image": "/images/capabilities/quality.webp",
-    "alt": "Quality engineer performing coordinate measurement on cold plate",
+    "image": "/images/capabilities/five-axis.webp",
+    "alt": "5-Axis CNC milling machine fabricating cooling fluid channels",
     "theme": "light",
-    "order": 6,
+    "order": 5,
     "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "05"
   },
   {
     "id": "iso-quality",
@@ -128,27 +110,69 @@
     "image": "/images/capabilities/iso-quality.webp",
     "alt": "ISO 9001:2015 accredited registration document",
     "theme": "dark",
-    "order": 7,
+    "order": 6,
     "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "06"
   },
   {
-    "id": "north-american-manufacturing",
-    "num": "08",
-    "category": "Location",
-    "title": "North American Manufacturing",
-    "subtitle": "Engineered here. Manufactured here. Guelph, Ontario.",
-    "description": "Engineering and manufacturing in Ontario support closer technical collaboration, production visibility and responsive execution for North American programs.",
+    "id": "in-house-design",
+    "num": "02",
+    "category": "Engineering",
+    "title": "In-House Design",
+    "subtitle": "Design that understands how it will be built.",
+    "description": "Engineering and design are connected directly with manufacturing so thermal performance, geometry, manufacturability and assembly can be considered together.",
     "tags": [
-      "Engineering proximity",
-      "Manufacturing visibility",
-      "Supply-chain responsiveness"
+      "Thermal architecture",
+      "Mechanical design",
+      "Design for manufacturing"
     ],
-    "image": "/images/capabilities/guelph-manufacturing.webp",
-    "alt": "Guelph Ontario manufacturing facility exterior and production line",
+    "image": "/images/capabilities/in-house-design.webp",
+    "alt": "In-house CAD engineering and thermal design workstation",
+    "theme": "light",
+    "order": 7,
+    "status": "published",
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "07"
+  },
+  {
+    "id": "quality-team",
+    "num": "06",
+    "category": "Quality",
+    "title": "In-House Quality Team",
+    "subtitle": "Quality is part of the process.",
+    "description": "A dedicated in-house quality team supports inspection and verification throughout manufacturing against defined engineering and customer requirements.",
+    "tags": [
+      "Inspection",
+      "Verification",
+      "Traceability"
+    ],
+    "image": "/images/capabilities/quality.webp",
+    "alt": "Quality engineer performing coordinate measurement on cold plate",
     "theme": "light",
     "order": 8,
     "status": "published",
-    "updatedAt": "2026-11-15T12:00:00Z"
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "08"
+  },
+  {
+    "id": "thermal-simulation",
+    "num": "01",
+    "category": "Engineering",
+    "title": "Thermal Simulation",
+    "subtitle": "Understand all the thermal challenge before committing to hardware.",
+    "description": "In-house thermal analysis supports evaluation of heat transfer, temperature distribution, coolant strategy and system behaviour throughout development.",
+    "tags": [
+      "Heat-transfer evaluation",
+      "Flow-path development",
+      "Design comparison"
+    ],
+    "image": "/images/capabilities/thermal-simulation.webp",
+    "alt": "Thermal simulation mesh and CFD velocity distribution",
+    "theme": "dark",
+    "order": 9,
+    "status": "published",
+    "updatedAt": "2026-11-15T12:00:00Z",
+    "number": "09"
   }
 ]
