@@ -235,7 +235,10 @@ export function ReferenceInteractiveModals() {
                 construction: cmsMatch.construction || refProd.construction,
                 short: cmsMatch.shortSummary || refProd.short,
                 description: cmsMatch.fullDescription || refProd.description,
-                image: cmsMatch.image || refProd.image,
+                image:
+                  refProd.id === "hypercool" || refProd.id === "tube"
+                    ? refProd.image
+                    : cmsMatch.image || refProd.image,
                 application: cmsMatch.application || refProd.application,
               };
             })
