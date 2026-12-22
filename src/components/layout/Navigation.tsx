@@ -233,7 +233,7 @@ export function Navigation() {
             {/* Product Gallery Link */}
             <Link
               href="/portfolio"
-              className={`text-[15px] font-semibold transition-colors relative py-1 ${
+              className={`text-[15px] font-semibold whitespace-nowrap transition-colors relative py-1 ${
                 pathname.startsWith("/portfolio") ? "text-white" : "text-white/90 hover:text-white"
               }`}
             >
