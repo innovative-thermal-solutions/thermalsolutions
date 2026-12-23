@@ -1,7 +1,7 @@
 [
   {
     "id": "north-american-manufacturing",
-    "num": "08",
+    "num": "01",
     "category": "Location",
     "title": "North American Manufacturing",
     "subtitle": "Engineered here. Manufactured here. Guelph, Ontario.",
@@ -25,15 +25,20 @@
     "title": "Our Equipment",
     "subtitle": "Expanding in-house CNC & FSW capacity",
     "description": "4 CNC machines in-house, expanding to 12 CNC machines in Q1 2027. 2 FSW machines in-house, adding 4 more in Q1 2027 (6 total).",
-    "highlights": [
-      "4 CNC machines in-house, expanding to 12 CNC machines in Q1 2027",
-      "2 FSW machines in-house, adding 4 more in Q1 2027 (6 total)",
-      "Dedicated in-house inspection and quality lab"
-    ],
     "image": "/assets/workshop.webp",
     "order": 2,
     "status": "published",
-    "updatedAt": "2026-12-22T00:00:00Z"
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "num": "02",
+    "category": "Equipment",
+    "tags": [
+      "4 CNC \u2192 12 CNC (Q1 2027)",
+      "2 FSW \u2192 6 FSW (Q1 2027)",
+      "In-house quality lab"
+    ],
+    "alt": "ITS Cooling manufacturing equipment and CNC machining floor",
+    "theme": "dark",
+    "reverse": true
   },
   {
     "id": "friction-stir-welding",
@@ -57,7 +62,7 @@
   },
   {
     "id": "embedded-heat-sink",
-    "num": "05",
+    "num": "04",
     "category": "Manufacturing",
     "title": "Embedded Heat-Sink Manufacturing",
     "subtitle": "Controlled force. Integrated assemblies.",
@@ -77,7 +82,7 @@
   },
   {
     "id": "five-axis-cnc",
-    "num": "04",
+    "num": "05",
     "category": "Manufacturing",
     "title": "5-Axis CNC Milling",
     "subtitle": "Complex geometry. Controlled precision.",
@@ -97,7 +102,7 @@
   },
   {
     "id": "iso-quality",
-    "num": "07",
+    "num": "06",
     "category": "Quality",
     "title": "ISO 9001:2015 Certified",
     "subtitle": "A structured system for controlled manufacturing.",
@@ -117,7 +122,7 @@
   },
   {
     "id": "in-house-design",
-    "num": "02",
+    "num": "07",
     "category": "Engineering",
     "title": "In-House Design",
     "subtitle": "Design that understands how it will be built.",
@@ -137,7 +142,7 @@
   },
   {
     "id": "quality-team",
-    "num": "06",
+    "num": "08",
     "category": "Quality",
     "title": "In-House Quality Team",
     "subtitle": "Quality is part of the process.",
@@ -157,7 +162,7 @@
   },
   {
     "id": "thermal-simulation",
-    "num": "01",
+    "num": "09",
     "category": "Engineering",
     "title": "Thermal Simulation",
     "subtitle": "Understand all the thermal challenge before committing to hardware.",

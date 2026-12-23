@@ -319,7 +319,7 @@ export default function CapabilitiesPage() {
 
                   {/* Bullet Tags */}
                   <ul className="flex flex-wrap gap-2 sm:gap-3">
-                    {chapter.tags.map((tag) => (
+                    {(chapter.tags || []).map((tag) => (
                       <li
                         key={tag}
                         className={`text-xs font-mono py-1.5 px-3.5 rounded-full border tracking-wide ${
