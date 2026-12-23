@@ -10,12 +10,12 @@ interface Props {
   content?: CMSHomePageContent["hero"];
 }
 
-const HERO_VIDEO_TITLES = [
-  "01 / FRICTION STIR WELDING",
-  "02 / SKIVING",
-  "03 / 5-AXIS MACHINING",
-  "04 / PRECISION MACHINING",
-  "05 / METAL JOINING",
+const HERO_VIDEO_SEGMENTS = [
+  { start: 0, end: 4.92, title: "01 / FRICTION STIR WELDING" },
+  { start: 4.92, end: 9.66, title: "02 / SKIVING" },
+  { start: 9.66, end: 13.79, title: "03 / 5-AXIS MACHINING" },
+  { start: 13.79, end: 15.66, title: "04 / METAL JOINING" },
+  { start: 15.66, end: 17.85, title: "05 / PRECISION MACHINING" },
 ];
 
 export function ReferenceHeroSection({ content }: Props) {
@@ -40,14 +40,13 @@ export function ReferenceHeroSection({ content }: Props) {
     const vid = videoRef.current;
     if (!vid) return;
     const onTimeUpdate = () => {
-      if (!vid.duration || Number.isNaN(vid.duration)) return;
-      const pct = vid.currentTime / vid.duration;
-      const seg = Math.min(
-        HERO_VIDEO_TITLES.length - 1,
-        Math.floor(pct * HERO_VIDEO_TITLES.length)
-      );
-      setActiveTitleIndex(seg);
-      setProgress((pct * HERO_VIDEO_TITLES.length - seg) * 100);
+      const t = vid.currentTime;
+      let idx = HERO_VIDEO_SEGMENTS.findIndex((seg) => t >= seg.start && t < seg.end);
+      if (idx === -1) idx = HERO_VIDEO_SEGMENTS.length - 1;
+      const seg = HERO_VIDEO_SEGMENTS[idx];
+      const segDuration = seg.end - seg.start;
+      setActiveTitleIndex(idx);
+      setProgress(segDuration > 0 ? ((t - seg.start) / segDuration) * 100 : 100);
     };
     vid.addEventListener("timeupdate", onTimeUpdate);
     return () => vid.removeEventListener("timeupdate", onTimeUpdate);
@@ -107,7 +106,7 @@ export function ReferenceHeroSection({ content }: Props) {
       {/* Lower-Right Video Sequence Title + Thin Progress Bar (moves above stats row on mobile) */}
       <div className="relative sm:absolute sm:bottom-28 lg:bottom-32 right-0 sm:right-8 lg:right-12 px-6 sm:px-0 pb-4 sm:pb-0 z-20 flex flex-col items-end text-right pointer-events-none">
         <span className="text-[10px] sm:text-xs font-mono tracking-[0.18em] text-white/90 font-semibold uppercase mb-1.5 drop-shadow">
-          {HERO_VIDEO_TITLES[activeTitleIndex]}
+          {HERO_VIDEO_SEGMENTS[activeTitleIndex].title}
         </span>
         <div className="w-36 sm:w-48 h-[2px] bg-white/25 overflow-hidden rounded-full">
           <div
